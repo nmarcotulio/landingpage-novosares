@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup B — Climar · Climatização Profissional</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+html[data-theme="light"]{
+  --bg:#f5fbf9;--bg2:#ffffff;--bg3:#eaf7f4;
+  --text:#0a1f1a;--text-muted:#4a6e66;--text-dim:#a0bfb9;
+  --teal:#007d6e;--teal2:#00a896;--teal3:#00c4ae;
+  --teal-lt:rgba(0,168,150,.1);--teal-border:rgba(0,168,150,.25);
+  --border:rgba(0,0,0,.07);--border2:rgba(0,0,0,.04);
+  --card:#ffffff;--nav:rgba(245,251,249,.95);
+  --shadow:rgba(0,100,80,.08);--shadow2:rgba(0,0,0,.04)
+}
+html[data-theme="dark"]{
+  --bg:#071812;--bg2:#0c2218;--bg3:#0f2e22;
+  --text:#e0f5f0;--text-muted:#6aa099;--text-dim:#2a5048;
+  --teal:#00c4ae;--teal2:#00a896;--teal3:#3de0cc;
+  --teal-lt:rgba(0,196,174,.1);--teal-border:rgba(0,196,174,.25);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.04);
+  --card:#0c2218;--nav:rgba(7,24,18,.95);
+  --shadow:rgba(0,0,0,.4);--shadow2:rgba(0,0,0,.2)
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;overflow-x:hidden;transition:background .35s,color .35s}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--nav);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5rem;transition:background .35s,border-color .35s
+}
+.logo{font-size:1.4rem;font-weight:800;letter-spacing:-.04em;color:var(--text);text-decoration:none}
+.logo span{color:var(--teal2)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--teal2)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.theme-btn{
+  width:36px;height:36px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--teal-lt);border:1px solid var(--teal-border);color:var(--teal2);
+  transition:all .2s
+}
+.theme-btn:hover{background:var(--teal2);color:#fff}
+html[data-theme="dark"] .icon-sun{display:none}
+html[data-theme="dark"] .icon-moon{display:block}
+html[data-theme="light"] .icon-sun{display:block}
+html[data-theme="light"] .icon-moon{display:none}
+.nav-cta{
+  background:var(--teal2);color:#fff;padding:.55rem 1.4rem;border-radius:8px;
+  font-size:.8rem;font-weight:700;text-decoration:none;transition:all .2s
+}
+.nav-cta:hover{background:var(--teal);box-shadow:0 4px 20px var(--teal-lt)}
+
+/* HERO — Split with large number on right */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;
+  align-items:center;gap:0;padding-top:5rem;overflow:hidden;position:relative
+}
+.hero-left{
+  padding:5rem 4rem 5rem 5rem;display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:2
+}
+.hero-right{
+  background:var(--teal2);position:relative;overflow:hidden;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 5rem 4rem;
+  clip-path:polygon(8% 0, 100% 0, 100% 100%, 0% 100%)
+}
+.hero-right-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(145deg,var(--teal2) 0%,var(--teal) 100%)
+}
+.hr-number{
+  position:absolute;bottom:-2rem;right:-1rem;
+  font-size:18rem;font-weight:800;letter-spacing:-.06em;
+  color:rgba(255,255,255,.06);line-height:1;user-select:none
+}
+.hero-stat-main{position:relative;z-index:2;margin-bottom:2rem}
+.hsm-num{font-size:5.5rem;font-weight:800;color:#fff;letter-spacing:-.06em;line-height:1}
+.hsm-label{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.7);margin-top:.4rem;letter-spacing:.02em}
+.hero-stat-grid{display:flex;flex-direction:column;gap:1rem;position:relative;z-index:2}
+.hsg-item{
+  background:rgba(255,255,255,.1);border-radius:12px;padding:1.2rem 1.5rem;
+  border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px)
+}
+.hsg-n{font-size:1.8rem;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
+.hsg-l{font-size:.72rem;font-weight:500;color:rgba(255,255,255,.65);margin-top:.2rem}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--teal-lt);border:1px solid var(--teal-border);
+  color:var(--teal2);padding:.3rem .9rem;border-radius:6px;
+  font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:2rem
+}
+h1{
+  font-size:clamp(2.5rem,4.5vw,4rem);font-weight:800;letter-spacing:-.05em;
+  line-height:1.08;margin-bottom:1.4rem;color:var(--text);animation:fadeUp .7s ease both
+}
+h1 em{font-style:normal;color:var(--teal2)}
+.hero-sub{
+  font-size:.95rem;color:var(--text-muted);line-height:1.8;
+  max-width:440px;margin-bottom:2.5rem;font-weight:400;animation:fadeUp .7s .1s ease both
+}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;animation:fadeUp .7s .2s ease both}
+.btn-primary{
+  background:var(--teal2);color:#fff;padding:.9rem 1.8rem;border-radius:10px;
+  font-size:.88rem;font-weight:700;border:none;cursor:pointer;text-decoration:none;
+  display:inline-block;transition:all .25s
+}
+.btn-primary:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 8px 28px var(--shadow)}
+.btn-outline{
+  background:transparent;color:var(--text);padding:.9rem 1.8rem;border-radius:10px;
+  font-size:.88rem;font-weight:600;border:1.5px solid var(--border);cursor:pointer;
+  text-decoration:none;display:inline-block;transition:all .25s
+}
+.btn-outline:hover{border-color:var(--teal2);color:var(--teal2)}
+.hero-trust{
+  display:flex;align-items:center;gap:1.5rem;margin-top:2.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  animation:fadeUp .7s .3s ease both
+}
+.ht-item{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;color:var(--text-muted)}
+.ht-dot{width:6px;height:6px;background:var(--teal2);border-radius:50%}
+
+/* SERVICES - alternating visual */
+.services{padding:6rem 5rem;background:var(--bg2);transition:background .35s}
+.sec-tag{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2);margin-bottom:.8rem}
+h2.sec-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.05em;color:var(--text);line-height:1.1;margin-bottom:.8rem}
+.sec-sub{font-size:.9rem;color:var(--text-muted);line-height:1.75;max-width:480px;margin-bottom:3.5rem}
+.svc-list{display:flex;flex-direction:column;gap:1.5px;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px var(--shadow)}
+.svc-row{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;
+  padding:2rem 2.5rem;background:var(--card);
+  border-bottom:1px solid var(--border);transition:all .3s;cursor:default
+}
+.svc-row:last-child{border-bottom:none}
+.svc-row:hover{background:var(--bg3)}
+.svc-num{
+  font-size:2.5rem;font-weight:800;color:var(--teal-lt);letter-spacing:-.05em;
+  width:3.5rem;text-align:right;line-height:1
+}
+html[data-theme="dark"] .svc-num{color:var(--teal-border)}
+.svc-body{}
+.svc-name{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
+.svc-desc{font-size:.85rem;color:var(--text-muted);line-height:1.65}
+.svc-icon-wrap{
+  width:56px;height:56px;border-radius:14px;
+  background:var(--teal-lt);border:1px solid var(--teal-border);
+  display:flex;align-items:center;justify-content:center;color:var(--teal2)
+}
+.svc-badge{
+  font-size:.72rem;font-weight:700;color:var(--teal2);
+  background:var(--teal-lt);border:1px solid var(--teal-border);
+  padding:.25rem .7rem;border-radius:6px;white-space:nowrap
+}
+
+/* DIFERENCIAIS */
+.diff{padding:6rem 5rem;background:var(--bg);transition:background .35s}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.diff-right{display:flex;flex-direction:column;gap:1rem;padding-top:4rem}
+.feat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:1.5rem;display:flex;align-items:flex-start;gap:1rem;
+  transition:all .3s
+}
+.feat-card:hover{border-color:var(--teal-border);box-shadow:0 8px 30px var(--shadow);transform:translateX(4px)}
+.feat-icon{
+  width:44px;height:44px;border-radius:11px;
+  background:var(--teal-lt);border:1px solid var(--teal-border);
+  display:flex;align-items:center;justify-content:center;color:var(--teal2);flex-shrink:0
+}
+.feat-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.feat-desc{font-size:.8rem;color:var(--text-muted);line-height:1.6}
+
+.diff-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.dm{
+  background:var(--teal2);border-radius:14px;padding:1.8rem;text-align:center;
+  position:relative;overflow:hidden
+}
+.dm::before{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,.08)
+}
+.dm-n{font-size:2.6rem;font-weight:800;color:#fff;letter-spacing:-.05em;line-height:1}
+.dm-l{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.7);margin-top:.3rem;letter-spacing:.04em;text-transform:uppercase}
+
+/* TESTIMONIALS */
+.testi{padding:6rem 5rem;background:var(--bg2);transition:background .35s}
+.testi-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.tcard{
+  background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:2rem;
+  transition:all .3s
+}
+.tcard:hover{border-color:var(--teal-border);box-shadow:0 12px 36px var(--shadow);transform:translateY(-3px)}
+.stars{display:flex;gap:3px;color:var(--teal2);margin-bottom:1rem}
+.stars svg{width:13px;height:13px;fill:currentColor}
+.ttext{font-size:.87rem;color:var(--text-muted);line-height:1.75;margin-bottom:1.5rem}
+.tauthor{display:flex;align-items:center;gap:.7rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.tavatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal2),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;color:#fff;flex-shrink:0
+}
+.tname{font-size:.84rem;font-weight:700;color:var(--text)}
+.trole{font-size:.7rem;color:var(--text-muted)}
+
+/* HOW IT WORKS */
+.howto{padding:6rem 5rem;background:var(--teal2);position:relative;overflow:hidden}
+.howto-bg{position:absolute;inset:0;background:linear-gradient(145deg,var(--teal2) 0%,var(--teal) 100%)}
+.howto-inner{position:relative;z-index:1}
+.howto h2{color:#fff;margin-bottom:.8rem}
+.howto .sec-tag{color:rgba(255,255,255,.6)}
+.howto .sec-sub{color:rgba(255,255,255,.65);max-width:480px;margin-bottom:3rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+.steps::before{
+  content:'';position:absolute;top:24px;left:calc(12.5% + 12px);right:calc(12.5% + 12px);
+  height:1px;background:rgba(255,255,255,.2)
+}
+.step{text-align:center;position:relative}
+.step-num{
+  width:48px;height:48px;border-radius:50%;
+  background:#fff;color:var(--teal);
+  font-size:1rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.2rem;position:relative;z-index:1;
+  box-shadow:0 4px 16px rgba(0,0,0,.15)
+}
+.step-title{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.step-desc{font-size:.78rem;color:rgba(255,255,255,.65);line-height:1.6}
+
+/* CTA */
+.cta{
+  padding:6rem 5rem;background:var(--bg2);
+  border-top:1px solid var(--border);transition:background .35s
+}
+.cta-inner{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;max-width:1000px;margin:0 auto}
+.cta-title{font-size:2.4rem;font-weight:800;letter-spacing:-.05em;line-height:1.1;margin-bottom:.8rem}
+.cta-title em{font-style:normal;color:var(--teal2)}
+.cta-sub{font-size:.92rem;color:var(--text-muted);line-height:1.7}
+.cta-actions{display:flex;flex-direction:column;gap:.8rem;min-width:250px}
+.btn-wpp{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  background:#25d366;color:#fff;padding:.9rem 1.8rem;border-radius:10px;
+  font-size:.88rem;font-weight:700;text-decoration:none;transition:all .25s
+}
+.btn-wpp:hover{background:#1da851;transform:translateY(-2px)}
+.cta-note{font-size:.7rem;color:var(--text-muted);text-align:center}
+.cta-info{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.9rem 1.2rem;background:var(--bg);border-radius:10px;
+  border:1px solid var(--border)
+}
+.cta-info-icon{color:var(--teal2);flex-shrink:0;display:flex}
+.cta-info-text strong{display:block;font-size:.82rem;font-weight:700;color:var(--text)}
+.cta-info-text span{font-size:.72rem;color:var(--text-muted)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:background .35s}
+.f-logo{font-size:1.2rem;font-weight:800;letter-spacing:-.04em;color:var(--text)}
+.f-logo span{color:var(--teal2)}
+.f-copy{font-size:.7rem;color:var(--text-muted)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Cli<span>mar</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Como Funciona</a></li>
+    <li><a href="#">Sobre</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-toggle">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <a href="#" class="nav-cta">Orçamento Grátis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Climatização Profissional</div>
+    <h1>Seu ambiente mais<br>fresco e <em>saudável</em></h1>
+    <p class="hero-sub">Instalação, manutenção e higienização de ar-condicionado com técnicos certificados. Residencial e comercial, com garantia de 6 meses.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Solicitar Orçamento Grátis</a>
+      <a href="https://wa.me/5561999999999" class="btn-outline">WhatsApp</a>
+    </div>
+    <div class="hero-trust">
+      <span class="ht-item"><span class="ht-dot"></span>Técnicos certificados</span>
+      <span class="ht-item"><span class="ht-dot"></span>Atendimento 24h</span>
+      <span class="ht-item"><span class="ht-dot"></span>Garantia 6 meses</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hr-number">15</div>
+    <div class="hero-stat-main">
+      <div class="hsm-num">15+</div>
+      <div class="hsm-label">Anos atendendo residências e empresas no DF</div>
+    </div>
+    <div class="hero-stat-grid">
+      <div class="hsg-item">
+        <div class="hsg-n">4.800+</div>
+        <div class="hsg-l">Clientes atendidos com sucesso</div>
+      </div>
+      <div class="hsg-item">
+        <div class="hsg-n">98%</div>
+        <div class="hsg-l">Taxa de satisfação dos clientes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="sec-tag">O que fazemos</div>
+  <h2 class="sec-title">Serviços de climatização<br>do começo ao fim</h2>
+  <p class="sec-sub">Nossa equipe cuida de todo o ciclo do seu equipamento, da instalação ao cuidado contínuo.</p>
+  <div class="svc-list">
+    <div class="svc-row">
+      <div class="svc-num">01</div>
+      <div class="svc-body">
+        <div class="svc-name">Instalação de Ar-Condicionado</div>
+        <p class="svc-desc">Instalação técnica de split, multi-split e sistemas centrais para residências e empresas. Acabamento impecável e garantia total do serviço realizado.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.6rem">
+        <div class="svc-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="m8 6 4-4 4 4"/><path d="m8 18 4 4 4-4"/><line x1="2" y1="12" x2="22" y2="12"/><path d="m6 8-4 4 4 4"/><path d="m18 8 4 4-4 4"/></svg></div>
+        <span class="svc-badge">A partir de R$ 250</span>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">02</div>
+      <div class="svc-body">
+        <div class="svc-name">Manutenção Preventiva e Corretiva</div>
+        <p class="svc-desc">Planos mensais e bimestrais com relatório técnico detalhado. Mantenha seu equipamento funcionando com máxima eficiência e vida útil prolongada.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.6rem">
+        <div class="svc-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <span class="svc-badge">Planos a partir de R$ 80/mês</span>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">03</div>
+      <div class="svc-body">
+        <div class="svc-name">Higienização Profissional</div>
+        <p class="svc-desc">Limpeza profunda com produtos bactericidas certificados pela ANVISA. Eliminação de fungos, bactérias e ácaros com emissão de certificado de higienização.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.6rem">
+        <div class="svc-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></div>
+        <span class="svc-badge">A partir de R$ 150</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diff">
+  <div class="diff-grid">
+    <div>
+      <div class="sec-tag">Por que a Climar</div>
+      <h2 class="sec-title">Qualidade técnica em<br>cada atendimento</h2>
+      <p class="sec-sub" style="max-width:420px;margin-bottom:2rem">Nossa equipe certificada combina conhecimento técnico e atenção ao cliente para entregar sempre o melhor resultado.</p>
+      <div class="diff-metrics">
+        <div class="dm"><div class="dm-n">15+</div><div class="dm-l">Anos de mercado</div></div>
+        <div class="dm"><div class="dm-n">98%</div><div class="dm-l">Satisfação</div></div>
+        <div class="dm"><div class="dm-n">4.8K</div><div class="dm-l">Clientes</div></div>
+        <div class="dm"><div class="dm-n">24H</div><div class="dm-l">Atendimento</div></div>
+      </div>
+    </div>
+    <div class="diff-right">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div><div class="feat-title">Técnicos certificados pelas fabricantes</div><div class="feat-desc">Midea, Samsung, LG, Carrier, Daikin, Gree e demais marcas líderes do mercado.</div></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="feat-title">Resposta em até 2 horas úteis</div><div class="feat-desc">Agendamento confirmado por WhatsApp com horário garantido e técnico identificado.</div></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div><div class="feat-title">Garantia real de 6 meses</div><div class="feat-desc">Qualquer problema após o serviço realizado, resolvemos sem nenhum custo adicional.</div></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div><div class="feat-title">Orçamento transparente, sem surpresas</div><div class="feat-desc">Proposta detalhada antes de qualquer serviço. Sem taxas ocultas ou custos extras.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="howto">
+  <div class="howto-bg"></div>
+  <div class="howto-inner">
+    <div class="sec-tag">Como funciona</div>
+    <h2 class="sec-title" style="color:#fff">Do contato ao serviço<br>concluído</h2>
+    <p class="sec-sub">Um processo simples, transparente e sem burocracia.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Solicite o orçamento</div>
+        <p class="step-desc">Pelo formulário ou WhatsApp. Gratuito e sem compromisso.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Receba a proposta</div>
+        <p class="step-desc">Em até 2 horas com preço detalhado e transparente.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Agendamos o horário</div>
+        <p class="step-desc">Você escolhe o melhor dia. Confirmamos por WhatsApp.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Serviço realizado</div>
+        <p class="step-desc">Com garantia e relatório técnico para sua segurança.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="testi-header">
+    <div>
+      <div class="sec-tag">Depoimentos</div>
+      <h2 class="sec-title">O que dizem nossos clientes</h2>
+    </div>
+    <a href="#" style="font-size:.82rem;font-weight:700;color:var(--teal2);text-decoration:none">Ver todas as avaliações</a>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard">
+      <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <p class="ttext">"Serviço impecável desde o primeiro contato. Técnicos chegaram no horário combinado e foram extremamente profissionais. Recomendo sem hesitar."</p>
+      <div class="tauthor"><div class="tavatar">MS</div><div><div class="tname">Maria Santos</div><div class="trole">Empresária — São Paulo</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <p class="ttext">"Manutenção preventiva mensal há dois anos. Nunca tivemos problemas e o custo-benefício é o melhor que encontramos. Parceiros de confiança."</p>
+      <div class="tauthor"><div class="tavatar">JL</div><div><div class="tname">João Lima</div><div class="trole">Gerente Comercial — Brasília</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <p class="ttext">"Cuidam de toda a climatização do condomínio há três anos. Sempre pontuais, sérios e com valores justos. São nossa primeira e única opção."</p>
+      <div class="tauthor"><div class="tavatar">AR</div><div><div class="tname">Ana Rodrigues</div><div class="trole">Síndica — Águas Claras</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <div>
+      <div class="sec-tag" style="margin-bottom:.8rem">Solicite agora</div>
+      <h2 class="cta-title">Orçamento grátis,<br><em>resposta em 2 horas</em></h2>
+      <p class="cta-sub">Sem compromisso. Enviamos uma proposta completa e transparente para você decidir com calma.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#" class="btn-primary" style="text-align:center">Solicitar Orçamento Grátis</a>
+      <a href="https://wa.me/5561999999999" class="btn-wpp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp (61) 9 9999-9999
+      </a>
+      <div class="cta-info">
+        <span class="cta-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <div class="cta-info-text"><strong>Horário de atendimento</strong><span>Seg a Sex 7h às 19h · Sáb 7h às 13h</span></div>
+      </div>
+      <span class="cta-note">Atendimento emergencial disponível 24 horas</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Cli<span>mar</span> Climatização</div>
+  <div class="f-copy">© 2024 Climar Climatização. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+document.getElementById('theme-toggle').addEventListener('click',function(){
+  var h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';
+});
+</script>
+</body>
+</html>

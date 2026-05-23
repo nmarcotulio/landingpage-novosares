@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novos Ares — Ar Condicionado e Climatização</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:    #214099;
+      --blue-dk: #172e6e;
+      --cyan:    #37C0D9;
+      --cyan-lt: #d0f2f9;
+      --gray:    #D0D0CE;
+      --gray-lt: #F5F6FA;
+      --ink:     #1A2B4A;
+      --ink-md:  #4a5a72;
+      --white:   #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+
+    /* ---- LOGO ---- */
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 44px; height: 34px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.35rem; letter-spacing: 0.18em; color: var(--blue); text-transform: uppercase; }
+    .logo-sub { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.52rem; letter-spacing: 0.22em; color: var(--ink-md); text-transform: uppercase; }
+
+    /* ---- NAV ---- */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray); padding: 0 5%; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--ink-md); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .btn-nav { background: var(--cyan); color: var(--white); border: none; padding: 0.55rem 1.5rem; border-radius: 4px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.03em; cursor: pointer; transition: background 0.2s, transform 0.15s; text-decoration: none; }
+    .btn-nav:hover { background: #2aa8bf; transform: translateY(-1px); }
+
+    /* ---- HERO ---- */
+    .hero { min-height: calc(100vh - 68px); display: grid; grid-template-columns: 1fr 1.35fr; align-items: center; padding: 4rem 5% 3rem; gap: 2rem; background: var(--white); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(55,192,217,0.07) 0%, transparent 70%); pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--cyan-lt); color: #1a8fa3; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 20px; margin-bottom: 1.5rem; }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); display: inline-block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+    .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2.8rem, 5vw, 4.6rem); line-height: 0.95; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 1.4rem; }
+    .hero h1 em { font-style: normal; color: var(--blue); }
+    .hero-sub { font-size: 1.05rem; color: var(--ink-md); line-height: 1.75; max-width: 480px; margin-bottom: 2.2rem; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn-primary { background: var(--blue); color: var(--white); padding: 0.85rem 2rem; border-radius: 5px; font-weight: 600; font-size: 0.93rem; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; letter-spacing: 0.02em; }
+    .btn-primary:hover { background: var(--blue-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33,64,153,0.25); }
+    .btn-secondary { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); padding: 0.85rem 2rem; border-radius: 5px; font-weight: 600; font-size: 0.93rem; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s; letter-spacing: 0.02em; }
+    .btn-secondary:hover { background: var(--blue); color: var(--white); }
+    .hero-mini-stats { display: flex; gap: 2.5rem; }
+    .mini-stat strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--blue); line-height: 1; }
+    .mini-stat span { font-size: 0.78rem; color: var(--ink-md); }
+
+    /* ---- HERO VISUAL ---- */
+    .hero-visual { display: flex; justify-content: center; align-items: center; overflow: visible; padding: 20px 0 110px; }
+
+    /* ---- AC SHOWCASE ---- */
+    .ac-showcase { display: flex; align-items: flex-end; gap: 40px; }
+
+    /* AC column wrapper — backdrop is relative to this, not the whole showcase */
+    .ac-col { position: relative; flex-shrink: 0; }
+
+    /* Ambient wall backdrop — soft blue glow perfectly centered on the unit */
+    .ac-backdrop {
+      position: absolute;
+      top: -90px; left: -110px; right: -110px; bottom: -150px;
+      pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 42%, rgba(33,64,153,0.09) 0%, transparent 68%),
+        radial-gradient(ellipse 50% 38% at 50% 36%, rgba(55,192,217,0.07) 0%, transparent 55%);
+    }
+
+    /* Dynamic mode halo — color updates via JS */
+    .mode-halo {
+      position: absolute;
+      top: -90px; left: -110px; right: -110px; bottom: -150px;
+      pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 68% 52% at 50% 40%, oklch(0.9 0.06 215 / 0.1) 0%, transparent 65%);
+      opacity: 0;
+      transition: opacity 1.2s ease, background 1.5s ease;
+    }
+    .mode-halo.on { opacity: 1; }
+
+    /* ---- AC UNIT BODY — black premium ---- */
+    .ac-unit { position: relative; z-index: 1; width: 630px; height: 261px; display: flex; flex-direction: column; border-radius: 22px 22px 8px 8px; background: linear-gradient(180deg, oklch(0.20 0.014 240) 0%, oklch(0.17 0.015 240) 28%, oklch(0.14 0.013 240) 60%, oklch(0.11 0.011 240) 100%); box-shadow: 0 -2px 0 oklch(0.26 0.013 240), 0 2px 8px rgba(0,0,0,0.5), 0 10px 36px rgba(0,0,0,0.35), 0 28px 60px rgba(0,0,0,0.2), inset 0 1px 0 oklch(0.30 0.012 240), inset 0 -1px 0 oklch(0.08 0.008 240); overflow: hidden; }
+
+    /* Top — clean strip, dark */
+    .ac-top-slot { height: 10px; background: linear-gradient(180deg, oklch(0.24 0.013 240) 0%, oklch(0.18 0.014 240) 100%); border-bottom: 1px solid oklch(0.10 0.009 240); flex-shrink: 0; }
+
+    /* Body row */
+    .ac-body-row { display: flex; align-items: stretch; padding: 14px 16px; gap: 10px; flex-shrink: 0; }
+
+    /* Side slot intakes — dark */
+    .ac-side-slot { width: 9px; flex-shrink: 0; background: repeating-linear-gradient(180deg, oklch(0.20 0.012 240) 0px, oklch(0.20 0.012 240) 3px, oklch(0.10 0.010 240) 3px, oklch(0.10 0.010 240) 4px); border-radius: 2px; opacity: 0.9; }
+
+    /* Center panel */
+    .ac-center-panel { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px 0; }
+
+    /* Brand */
+    .ac-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .ac-brand-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 0.26em; color: oklch(0.88 0.008 230); text-transform: uppercase; }
+    .ac-brand-sub { font-family: 'Inter', sans-serif; font-size: 0.44rem; letter-spacing: 0.22em; color: oklch(0.55 0.018 230); text-transform: uppercase; }
+
+    /* Display window */
+    .ac-display-win { position: relative; width: 220px; height: 70px; border-radius: 8px; background: oklch(0.06 0.01 240); box-shadow: inset 0 1px 4px rgba(0,0,0,0.65), inset 0 -1px 0 rgba(255,255,255,0.03), 0 0 0 1px oklch(0.3 0.015 235), 0 1px 4px rgba(0,0,0,0.28); overflow: hidden; }
+    .display-inner-row { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; }
+    .disp-mode { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; color: oklch(0.88 0.08 195); text-shadow: 0 0 7px oklch(0.88 0.12 195 / 0.55); animation: digitFlicker 9s ease-in-out infinite; }
+    .disp-temp { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 1.75rem; font-weight: 700; line-height: 1; color: oklch(0.94 0.07 225); text-shadow: 0 0 9px oklch(0.94 0.1 225 / 0.5); animation: digitFlicker 9s ease-in-out infinite; animation-delay: 0.4s; }
+    .disp-extras { display: flex; flex-direction: column; align-items: center; gap: 1px; font-family: 'JetBrains Mono', monospace; font-size: 0.46rem; color: oklch(0.68 0.05 220); letter-spacing: 0.04em; }
+    .display-glass { position: absolute; top: 0; left: 0; right: 0; height: 48%; background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 100%); border-radius: 7px 7px 0 0; pointer-events: none; }
+    @keyframes digitFlicker { 0%,91%,95%,100%{opacity:1} 93%{opacity:0.45} }
+
+    /* LED row */
+    .ac-leds { display: flex; gap: 7px; }
+    .ac-led { width: 5px; height: 5px; border-radius: 50%; transition: all 0.5s; }
+    .ac-led-pwr { background: #18a96f; box-shadow: 0 0 4px #18a96f, 0 0 9px rgba(24,169,111,0.35); animation: pulseLed 2.8s ease-in-out infinite; }
+    .ac-led-pwr.off { background: oklch(0.3 0.01 235); box-shadow: none; animation: none; }
+    .ac-led-mode { background: oklch(0.78 0.12 220); box-shadow: 0 0 4px oklch(0.78 0.12 220 / 0.7); }
+    @keyframes pulseLed { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* Grille — dark, subtle slot lines */
+    .ac-grille { flex: 1; background: repeating-linear-gradient(180deg, oklch(0.17 0.013 240) 0px, oklch(0.15 0.013 240) 10px, oklch(0.09 0.009 240) 12px, oklch(0.07 0.008 240) 13px, oklch(0.13 0.011 240) 15px, oklch(0.17 0.013 240) 18px); border-top: 1px solid oklch(0.10 0.009 240); border-bottom: 1px solid oklch(0.08 0.008 240); }
+
+    /* Louver — dark */
+    .ac-louver { height: 20px; flex-shrink: 0; background: linear-gradient(180deg, oklch(0.22 0.013 240) 0%, oklch(0.16 0.012 240) 50%, oklch(0.12 0.010 240) 100%); box-shadow: 0 3px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07); border-radius: 0 0 8px 8px; transform-origin: top center; perspective: 900px; transition: transform 0.8s ease; }
+    .ac-louver.closed { transform: rotateX(-72deg); }
+    .ac-louver.swinging { animation: louverSwing 3s ease-in-out infinite; }
+    @keyframes louverSwing { 0%,100%{transform:rotateX(-18deg)} 50%{transform:rotateX(-58deg)} }
+
+    /* Airflow zone — cold air visible */
+    .ac-airflow { position: absolute; z-index: 1; bottom: -105px; left: 10px; width: 610px; height: 105px; pointer-events: none; transition: opacity 0.8s; overflow: hidden; mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%); }
+    /* Frosty mist layer at origin */
+    .airflow-mist { position: absolute; top: 0; left: 0; right: 0; height: 28px; background: linear-gradient(180deg, rgba(180,235,252,0.35) 0%, transparent 100%); pointer-events: none; }
+    /* Cold air streams */
+    .wind-line { position: absolute; width: 2px; border-radius: 2px; background: linear-gradient(180deg, rgba(100,210,245,0.8) 0%, rgba(55,192,217,0.45) 40%, transparent 100%); animation: windFlow var(--dur, 1.8s) ease-in-out infinite var(--delay, 0s); top: 0; }
+    @keyframes windFlow { 0%{transform:translateY(0) scaleY(0.3);opacity:0} 15%{opacity:1} 80%{opacity:0.5} 100%{transform:translateY(100px) scaleY(1.6);opacity:0} }
+    /* Frost/ice specks */
+    .ice-pt { position: absolute; border-radius: 50%; background: rgba(200,242,255,0.9); box-shadow: 0 0 4px rgba(55,192,217,0.7); animation: iceDrift var(--dur, 2.4s) ease-in-out infinite var(--delay, 0s); top: 0; }
+    @keyframes iceDrift { 0%{transform:translateY(0) translateX(0);opacity:0} 12%{opacity:0.9} 85%{opacity:0.5} 100%{transform:translateY(100px) translateX(var(--drift,8px));opacity:0} }
+
+    /* ---- REMOTE CONTROL — black premium ---- */
+    .ac-remote { position: relative; width: 122px; height: 240px; border-radius: 38px; padding: 12px 10px 16px; background: linear-gradient(180deg, oklch(0.22 0.013 240) 0%, oklch(0.19 0.014 240) 22%, oklch(0.16 0.013 240) 48%, oklch(0.13 0.011 240) 75%, oklch(0.10 0.010 240) 100%); box-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 12px 34px rgba(0,0,0,0.30), inset 0 1px 0 oklch(0.30 0.012 240), inset 0 -2px 5px rgba(0,0,0,0.3); transform: perspective(1200px) rotateX(2deg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+
+    .remote-ir { width: 8px; height: 8px; border-radius: 50%; background: oklch(0.28 0.06 28); box-shadow: 0 0 0 2px oklch(0.5 0.02 235); flex-shrink: 0; }
+
+    /* Remote LCD */
+    .remote-lcd { position: relative; width: 88px; height: 62px; border-radius: 6px; background: linear-gradient(180deg, oklch(0.82 0.06 175) 0%, oklch(0.73 0.07 170) 100%); box-shadow: inset 0 2px 5px rgba(0,0,0,0.28), inset 0 -1px 0 rgba(255,255,255,0.09), 0 0 0 1.5px oklch(0.38 0.01 235); overflow: hidden; display: flex; align-items: center; justify-content: center; transition: background 0.6s; }
+    .remote-lcd.off { background: linear-gradient(180deg, oklch(0.2 0.005 235) 0%, oklch(0.15 0.006 235) 100%); }
+    .lcd-pixels { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.38) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.38) 1px, transparent 1px); background-size: 3px 3px; pointer-events: none; opacity: 0.55; }
+    .lcd-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .lcd-temp-val { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 1.22rem; font-weight: 700; color: rgba(0,0,0,0.72); letter-spacing: -0.02em; line-height: 1; transition: color 0.4s; }
+    .remote-lcd.off .lcd-temp-val { color: rgba(80,180,200,0.2); }
+    .lcd-mode-val { font-family: 'JetBrains Mono', monospace; font-size: 0.42rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(0,0,0,0.65); }
+    .lcd-fan-val { font-family: 'JetBrains Mono', monospace; font-size: 0.38rem; letter-spacing: 0.06em; color: rgba(0,0,0,0.52); }
+
+    /* Remote buttons */
+    .r-btns { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+    .r-btn { border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; transition: all 0.12s ease; line-height: 1; }
+    .r-btn:active { transform: translateY(1px) scale(0.96); }
+
+    .r-btn-power { width: 31px; height: 31px; border-radius: 50%; background: linear-gradient(180deg, oklch(0.28 0.013 240) 0%, oklch(0.20 0.012 240) 100%); box-shadow: 0 2px 7px rgba(0,0,0,0.4), inset 0 1px 0 oklch(0.35 0.012 240), inset 0 -1px 2px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: oklch(0.65 0.04 230); }
+    .r-btn-power svg { width: 13px; height: 13px; }
+    .r-btn-power.on { background: linear-gradient(180deg, oklch(0.72 0.2 25) 0%, oklch(0.56 0.23 25) 100%); color: #fff; box-shadow: 0 0 12px oklch(0.72 0.2 25 / 0.45), 0 2px 7px rgba(0,0,0,0.18); }
+
+    .r-btn-mode { width: 72px; height: 22px; border-radius: 5px; font-size: 0.48rem; background: linear-gradient(180deg, oklch(0.27 0.013 240) 0%, oklch(0.20 0.012 240) 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.35), inset 0 1px 0 oklch(0.32 0.012 240); color: oklch(0.68 0.04 230); }
+
+    .r-temp-row { display: flex; gap: 4px; }
+    .r-btn-temp { width: 34px; height: 22px; border-radius: 5px; font-size: 0.45rem; background: linear-gradient(180deg, oklch(0.27 0.013 240) 0%, oklch(0.20 0.012 240) 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.35), inset 0 1px 0 oklch(0.32 0.012 240); display: flex; align-items: center; justify-content: center; color: oklch(0.68 0.04 230); }
+    .r-btn-temp svg { width: 12px; height: 12px; }
+
+    .r-btn-fan { width: 34px; height: 20px; border-radius: 5px; font-size: 0.44rem; background: linear-gradient(180deg, oklch(0.27 0.013 240) 0%, oklch(0.20 0.012 240) 100%); box-shadow: 0 2px 5px rgba(0,0,0,0.35), inset 0 1px 0 oklch(0.32 0.012 240); color: oklch(0.68 0.04 230); }
+
+    .r-btn-swing { width: 72px; height: 18px; border-radius: 5px; font-size: 0.42rem; background: linear-gradient(180deg, oklch(0.27 0.013 240) 0%, oklch(0.20 0.012 240) 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.35), inset 0 1px 0 oklch(0.32 0.012 240); color: oklch(0.65 0.04 230); }
+    .r-btn-swing.on { background: linear-gradient(180deg, oklch(0.72 0.13 220) 0%, oklch(0.58 0.15 220) 100%); color: #fff; box-shadow: 0 0 8px oklch(0.72 0.13 220 / 0.4); }
+
+    .remote-grip { width: 54px; height: 6px; border-radius: 4px; background: repeating-linear-gradient(90deg, oklch(0.24 0.012 240) 0px, oklch(0.24 0.012 240) 4px, oklch(0.14 0.010 240) 4px, oklch(0.14 0.010 240) 5px); opacity: 0.7; }
+
+    /* ---- TRUST BAR ---- */
+    .trust-bar { background: var(--blue); padding: 1.6rem 5%; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .trust-item { display: flex; align-items: center; gap: 0.75rem; color: var(--white); }
+    .trust-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .trust-icon svg { width: 20px; height: 20px; stroke: var(--cyan); fill: none; }
+    .trust-item strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; letter-spacing: 0.05em; }
+    .trust-item small { font-size: 0.78rem; opacity: 0.75; }
+    .trust-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.2); }
+
+    /* ---- SECTION HEADER ---- */
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.8rem; }
+    .section-tag::before, .section-tag::after { content: '—'; margin: 0 0.4rem; opacity: 0.4; }
+    .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.01em; color: var(--ink); line-height: 1.05; }
+    .section-sub { font-size: 1rem; color: var(--ink-md); margin-top: 0.8rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    /* ---- SERVICES ---- */
+    .services { padding: 5rem 5%; background: var(--gray-lt); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card { background: var(--white); border-radius: 12px; padding: 1.8rem; border-left: 4px solid var(--gray); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+    .service-card:hover { border-left-color: var(--cyan); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(33,64,153,0.1); }
+    .service-card-icon { width: 48px; height: 48px; background: var(--cyan-lt); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+    .service-card-icon svg { width: 24px; height: 24px; stroke: var(--cyan); fill: none; stroke-width: 2; }
+    .service-card h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; margin-bottom: 0.5rem; color: var(--ink); }
+    .service-card p { font-size: 0.88rem; color: var(--ink-md); line-height: 1.65; }
+    .service-card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; font-weight: 600; color: var(--blue); text-decoration: none; margin-top: 1rem; }
+    .service-card-link svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .service-card:hover .service-card-link svg { transform: translateX(3px); }
+
+    /* ---- WHY US ---- */
+    .why { padding: 5rem 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .why-visual { background: linear-gradient(135deg, var(--blue) 0%, #2d5acc 100%); border-radius: 20px; padding: 3rem; color: var(--white); position: relative; overflow: hidden; }
+    .why-visual::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: rgba(55,192,217,0.15); }
+    .why-visual-wave { position: absolute; bottom: 20px; right: 20px; opacity: 0.08; }
+    .why-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; position: relative; }
+    .why-metric strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: var(--cyan); line-height: 1; }
+    .why-metric span { font-size: 0.85rem; opacity: 0.8; }
+    .why-content h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 3.5vw, 2.8rem); letter-spacing: -0.01em; color: var(--ink); margin-bottom: 1rem; line-height: 1.05; }
+    .why-content p { font-size: 0.95rem; color: var(--ink-md); line-height: 1.75; margin-bottom: 2rem; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .check-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.93rem; color: var(--ink-md); }
+    .check-icon { width: 22px; height: 22px; border-radius: 6px; background: var(--cyan-lt); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .check-icon svg { width: 13px; height: 13px; stroke: var(--cyan); fill: none; stroke-width: 2.5; }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials { padding: 5rem 5%; background: var(--gray-lt); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial-card { background: var(--white); border-radius: 14px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .stars { color: #F5A623; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .testimonial-card blockquote { font-size: 0.93rem; color: var(--ink-md); line-height: 1.75; font-style: italic; border-left: 3px solid var(--cyan); padding-left: 1rem; margin-bottom: 1.5rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1rem; color: var(--white); }
+    .testimonial-author strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .testimonial-author small { font-size: 0.75rem; color: var(--ink-md); }
+
+    /* ---- CTA BANNER ---- */
+    .cta-banner { background: linear-gradient(135deg, var(--blue) 0%, #1e3787 40%, #1a6b82 100%); padding: 5rem 5%; text-align: center; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .cta-banner h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--white); margin-bottom: 1rem; letter-spacing: -0.01em; position: relative; }
+    .cta-banner p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 540px; margin: 0 auto 2.5rem; position: relative; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-cta-white { background: var(--white); color: var(--blue); padding: 1rem 2.2rem; border-radius: 5px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .btn-cta-wa { background: #25D366; color: var(--white); padding: 1rem 2.2rem; border-radius: 5px; font-weight: 700; font-size: 0.95rem; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: transform 0.2s, background 0.2s; }
+    .btn-cta-wa:hover { background: #1da851; transform: translateY(-2px); }
+    .btn-cta-wa svg { width: 20px; height: 20px; fill: var(--white); }
+
+    /* ---- FOOTER ---- */
+    footer { background: var(--ink); color: var(--white); padding: 3.5rem 5% 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-logo .logo-name { color: var(--white); }
+    .footer-logo .logo-sub { color: rgba(255,255,255,0.5); }
+    .footer-logo p { font-size: 0.85rem; color: rgba(255,255,255,0.55); margin-top: 1rem; line-height: 1.7; }
+    footer h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1.2rem; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    footer ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    footer ul li a:hover { color: var(--white); }
+    .footer-contact li { font-size: 0.88rem; color: rgba(255,255,255,0.6); display: flex; align-items: flex-start; gap: 8px; }
+    .footer-contact li svg { width: 15px; height: 15px; stroke: var(--cyan); fill: none; flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+    /* ---- ANIMATIONS ---- */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- DARK MODE ---- */
+    html.dark { color-scheme: dark; }
+    html.dark body { background: #0b1828; color: #d4e3f5; }
+
+    html.dark nav { background: rgba(11,24,40,0.97); border-bottom-color: #1a2e4a; }
+    html.dark .logo-name { color: #e2eaf5; }
+    html.dark .logo-sub  { color: #7096b8; }
+    html.dark .nav-links a { color: #7096b8; }
+    html.dark .nav-links a:hover { color: var(--cyan); }
+    html.dark .hero { background: #0b1828; }
+    html.dark .hero::before { background: radial-gradient(circle, rgba(55,192,217,0.06) 0%, transparent 70%); }
+    html.dark .hero h1 { color: #e2eaf5; }
+    html.dark .hero-sub { color: #7096b8; }
+    html.dark .hero-badge { background: rgba(55,192,217,0.1); color: var(--cyan); }
+    html.dark .mini-stat strong { color: var(--cyan); }
+    html.dark .mini-stat span { color: #7096b8; }
+    html.dark .btn-secondary { border-color: var(--cyan); color: var(--cyan); }
+    html.dark .btn-secondary:hover { background: var(--cyan); color: #0b1828; }
+
+    html.dark .services { background: #0e1e35; }
+    html.dark .service-card { background: #142440; border-left-color: #1e3558; }
+    html.dark .service-card:hover { border-left-color: var(--cyan); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+    html.dark .service-card-icon { background: rgba(55,192,217,0.1); }
+    html.dark .service-card h3 { color: #d4e3f5; }
+    html.dark .service-card p { color: #7096b8; }
+    html.dark .service-card-link { color: var(--cyan); }
+    html.dark .section-title { color: #e2eaf5; }
+    html.dark .section-sub { color: #7096b8; }
+
+    html.dark .why { background: #0b1828; }
+    html.dark .why-content h2 { color: #e2eaf5; }
+    html.dark .why-content p { color: #7096b8; }
+    html.dark .check-list li { color: #7096b8; }
+    html.dark .check-icon { background: rgba(55,192,217,0.1); }
+
+    html.dark .testimonials { background: #0e1e35; }
+    html.dark .testimonial-card { background: #142440; box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+    html.dark .testimonial-card blockquote { color: #7096b8; }
+    html.dark .testimonial-author strong { color: #d4e3f5; }
+    html.dark .testimonial-author small { color: #7096b8; }
+
+    html.dark footer { background: #060e1c; }
+    html.dark .footer-bottom { border-top-color: rgba(255,255,255,0.07); }
+
+    /* ---- DARK MODE — AC & Remote: white pearl ---- */
+    html.dark .ac-unit {
+      background: linear-gradient(180deg, oklch(0.99 0.003 230) 0%, oklch(0.975 0.004 230) 22%, oklch(0.955 0.005 230) 48%, oklch(0.915 0.007 230) 82%, oklch(0.86 0.009 230) 100%);
+      box-shadow: 0 -2px 0 oklch(0.92 0.004 230), 0 2px 8px rgba(0,0,0,0.35), 0 10px 36px rgba(0,0,0,0.25), 0 28px 60px rgba(0,0,0,0.15), inset 0 1px 0 oklch(0.99 0.002 220), inset 0 -1px 0 oklch(0.75 0.01 230);
+    }
+    html.dark .ac-top-slot {
+      background: linear-gradient(180deg, oklch(0.91 0.004 230) 0%, oklch(0.87 0.006 230) 100%);
+      border-bottom-color: oklch(0.79 0.009 230);
+    }
+    html.dark .ac-side-slot {
+      background: repeating-linear-gradient(180deg, oklch(0.88 0.006 230) 0px, oklch(0.88 0.006 230) 3px, oklch(0.62 0.013 235) 3px, oklch(0.62 0.013 235) 4px);
+    }
+    html.dark .ac-brand-name { color: oklch(0.32 0.02 240); }
+    html.dark .ac-brand-sub  { color: oklch(0.52 0.015 235); }
+    html.dark .ac-grille {
+      background: repeating-linear-gradient(180deg, oklch(0.96 0.004 230) 0px, oklch(0.93 0.005 230) 10px, oklch(0.58 0.012 230) 12px, oklch(0.40 0.013 235) 13px, oklch(0.78 0.008 230) 15px, oklch(0.96 0.004 230) 18px);
+      border-top-color: oklch(0.8 0.008 230);
+      border-bottom-color: oklch(0.7 0.011 230);
+    }
+    html.dark .ac-louver {
+      background: linear-gradient(180deg, oklch(0.95 0.004 230) 0%, oklch(0.87 0.007 230) 50%, oklch(0.80 0.01 230) 100%);
+      box-shadow: 0 2px 7px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    html.dark .ac-remote {
+      background: linear-gradient(180deg, oklch(0.985 0.003 230) 0%, oklch(0.972 0.004 230) 20%, oklch(0.956 0.004 230) 42%, oklch(0.934 0.006 230) 65%, oklch(0.896 0.006 230) 85%, oklch(0.84 0.008 230) 100%);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18), 0 12px 34px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.92), inset 0 -2px 5px rgba(0,0,0,0.07);
+    }
+    html.dark .r-btn-power {
+      background: linear-gradient(180deg, oklch(0.86 0.005 230) 0%, oklch(0.74 0.008 230) 100%);
+      box-shadow: 0 2px 7px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 2px rgba(0,0,0,0.1);
+      color: oklch(0.46 0.022 235);
+    }
+    html.dark .r-btn-power.on {
+      background: linear-gradient(180deg, oklch(0.72 0.2 25) 0%, oklch(0.56 0.23 25) 100%);
+      color: #fff;
+      box-shadow: 0 0 12px oklch(0.72 0.2 25 / 0.45), 0 2px 7px rgba(0,0,0,0.18);
+    }
+    html.dark .r-btn-mode,
+    html.dark .r-btn-temp,
+    html.dark .r-btn-fan  {
+      background: linear-gradient(180deg, oklch(0.89 0.005 230) 0%, oklch(0.78 0.007 230) 100%);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.11), inset 0 1px 0 rgba(255,255,255,0.52);
+      color: oklch(0.35 0.02 240);
+    }
+    html.dark .r-btn-swing {
+      background: linear-gradient(180deg, oklch(0.87 0.005 230) 0%, oklch(0.77 0.007 230) 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.09), inset 0 1px 0 rgba(255,255,255,0.45);
+      color: oklch(0.42 0.02 240);
+    }
+    html.dark .r-btn-swing.on {
+      background: linear-gradient(180deg, oklch(0.72 0.13 220) 0%, oklch(0.58 0.15 220) 100%);
+      color: #fff;
+    }
+    html.dark .remote-grip {
+      background: repeating-linear-gradient(90deg, oklch(0.84 0.005 230) 0px, oklch(0.84 0.005 230) 4px, oklch(0.74 0.008 230) 4px, oklch(0.74 0.008 230) 5px);
+    }
+
+    /* ---- HAMBURGER ---- */
+    .nav-burger { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 36px; height: 36px; background: none; border: none; cursor: pointer; padding: 5px; border-radius: 6px; flex-shrink: 0; }
+    .nav-burger span { display: block; width: 22px; height: 2px; background: #d4e3f5; border-radius: 2px; transition: transform 0.25s, opacity 0.2s; }
+    nav.open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.open .nav-burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================
+       RESPONSIVE
+       ============================ */
+
+    /* 1200px — AC showcase ligeiramente menor */
+    @media (max-width: 1200px) {
+      .hero { grid-template-columns: 1fr 1fr; }
+      .ac-showcase { transform: scale(0.78); transform-origin: center top; }
+      .hero-visual { height: 300px; overflow: hidden; }
+    }
+
+    /* 1024px */
+    @media (max-width: 1024px) {
+      .ac-showcase { transform: scale(0.63); transform-origin: center top; }
+      .hero-visual { height: 230px; }
+    }
+
+    /* 900px — hero single column, AC abaixo do texto */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 5% 1rem; min-height: auto; }
+      .ac-showcase { transform: scale(0.58); transform-origin: center top; }
+      .hero-visual { width: 100%; height: 210px; }
+
+      .why { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-metrics { grid-template-columns: repeat(4, 1fr); }
+      .why-visual { padding: 2.5rem; }
+
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-divider { display: none; }
+    }
+
+    /* 768px — hamburger, layout mobile */
+    @media (max-width: 768px) {
+      nav { position: relative; }
+      .nav-burger { display: flex; }
+      .btn-nav { display: none; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px; left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(11,24,40,0.98);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid #1a2e4a;
+        padding: 0.5rem 5% 1.5rem;
+        z-index: 99;
+      }
+      nav.open .nav-links { display: flex; }
+      .nav-links li a { display: block; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 1rem; color: #d4e3f5; }
+      .nav-links li:last-child a { border-bottom: none; }
+
+      .ac-showcase { transform: scale(0.46); transform-origin: center top; }
+      .hero-visual { height: 180px; }
+
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .trust-bar { justify-content: center; gap: 1.2rem 2rem; }
+      .trust-item { flex: 0 1 calc(50% - 2rem); }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.4rem; text-align: center; }
+    }
+
+    /* 480px — mobile */
+    @media (max-width: 480px) {
+      .hero { padding: 2rem 5% 0.5rem; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+      .hero-mini-stats { gap: 1.5rem; flex-wrap: wrap; }
+
+      .ac-showcase { transform: scale(0.37); transform-origin: center top; }
+      .hero-visual { height: 145px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .why-metrics { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .trust-item { flex: 0 1 100%; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <svg class="logo-icon" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 8C58 8 64 14 64 22C64 31 56 37 44 36C34 35 27 28 30 20C32 14 40 12 46 16C50 19 50 25 45 27C42 28 38 26 40 22" stroke="#214099" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M12 38C20 34 32 32 50 37C58 40 65 39 68 37" stroke="#37C0D9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 49C18 43 34 41 54 47C62 50 68 49 72 47" stroke="#37C0D9" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">Novos Ares</span>
+      <span class="logo-sub">Ar Condicionado e Climatização</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5561999999999" class="btn-nav">Solicitar Orçamento</a>
+  <button class="nav-burger" id="navBurger" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-up">
+    <div class="hero-badge">
+      <span></span>
+      Atendimento 24 horas
+    </div>
+    <h1>Conforto <em>térmico</em><br>que você merece</h1>
+    <p class="hero-sub">Instalação, manutenção e projetos completos de climatização para residências, comércio e indústria. Qualidade e eficiência em cada atendimento.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5561999999999" class="btn-primary">Solicitar Orçamento</a>
+      <a href="#servicos" class="btn-secondary">Ver Serviços</a>
+    </div>
+    <div class="hero-mini-stats">
+      <div class="mini-stat"><strong>+500</strong><span>Clientes atendidos</span></div>
+      <div class="mini-stat"><strong>8 anos</strong><span>De experiência</span></div>
+      <div class="mini-stat"><strong>24h</strong><span>Suporte técnico</span></div>
+    </div>
+  </div>
+
+  <!-- AC SHOWCASE -->
+  <div class="hero-visual fade-up" style="transition-delay:0.2s">
+    <div class="ac-showcase">
+      <!-- AC UNIT column — backdrop scoped here so it's always centred on the unit -->
+      <div class="ac-col">
+        <div class="ac-backdrop"></div>
+        <div class="mode-halo on" id="modeHalo"></div>
+        <div class="ac-unit" id="acUnit">
+          <!-- Top ventilation intake -->
+          <div class="ac-top-slot"></div>
+
+          <!-- Body row: side slots + center panel -->
+          <div class="ac-body-row">
+            <div class="ac-side-slot"></div>
+            <div class="ac-center-panel">
+              <div class="ac-brand">
+                <span class="ac-brand-name">NOVOS ARES</span>
+                <span class="ac-brand-sub">INVERTER · R-32 · DF</span>
+              </div>
+              <!-- Digital display window -->
+              <div class="ac-display-win">
+                <div class="display-inner-row">
+                  <span class="disp-mode" id="dispMode">COMFORT</span>
+                  <span class="disp-temp" id="dispTemp">23°</span>
+                  <div class="disp-extras">
+                    <span id="dispFan">▲▲</span>
+                    <span id="dispSwing"></span>
+                  </div>
+                </div>
+                <div class="display-glass"></div>
+              </div>
+              <!-- Status LEDs -->
+              <div class="ac-leds">
+                <div class="ac-led ac-led-pwr" id="ledPwr"></div>
+                <div class="ac-led ac-led-mode" id="ledMode"></div>
+              </div>
+            </div>
+            <div class="ac-side-slot"></div>
+          </div>
+
+          <!-- Horizontal grille bars -->
+          <div class="ac-grille"></div>
+
+          <!-- Swing louver flap -->
+          <div class="ac-louver" id="acLouver"></div>
+        </div>
+
+        <!-- Airflow zone: mist + streams + ice specks -->
+        <div class="ac-airflow" id="acAirflow">
+          <div class="airflow-mist"></div>
+        </div>
+      </div>
+
+      <!-- REMOTE CONTROL -->
+      <div class="ac-remote" id="acRemote">
+        <!-- IR LED emitter at top -->
+        <div class="remote-ir"></div>
+
+        <!-- LCD screen -->
+        <div class="remote-lcd" id="remoteLcd">
+          <div class="lcd-pixels"></div>
+          <div class="lcd-content">
+            <div class="lcd-temp-val" id="lcdTemp">23°C</div>
+            <div class="lcd-mode-val" id="lcdMode">COMFORT</div>
+            <div class="lcd-fan-val" id="lcdFan">FAN ▲▲</div>
+          </div>
+        </div>
+
+        <!-- Control buttons -->
+        <div class="r-btns">
+          <!-- Power -->
+          <button class="r-btn r-btn-power on" id="rBtnPower" onclick="togglePower()" title="Liga/Desliga">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v6"/><path d="M6.5 5.5a6.5 6.5 0 100 9"/></svg>
+          </button>
+          <!-- Mode cycle -->
+          <button class="r-btn r-btn-mode" id="rBtnMode" onclick="cycleMode()" title="Mudar modo">MODE</button>
+          <!-- Temp up/down -->
+          <div class="r-temp-row">
+            <button class="r-btn r-btn-temp" onclick="adjustTemp(1)" title="+1°C">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l6-6 6 6"/></svg>
+            </button>
+            <button class="r-btn r-btn-temp" onclick="adjustTemp(-1)" title="-1°C">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg>
+            </button>
+          </div>
+          <!-- Fan speed -->
+          <button class="r-btn r-btn-fan" onclick="cycleFan()" title="Velocidade ventilador">FAN</button>
+          <!-- Swing toggle -->
+          <button class="r-btn r-btn-swing" id="rBtnSwing" onclick="toggleSwing()" title="Swing automático">SWING</button>
+        </div>
+
+        <!-- Bottom grip texture -->
+        <div class="remote-grip"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><strong>+500</strong><small>Instalações realizadas</small></div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg></div>
+    <div><strong>24h</strong><small>Atendimento técnico</small></div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><strong>100%</strong><small>Garantia de serviço</small></div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><strong>8 anos</strong><small>De expertise no mercado</small></div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><strong>4.9/5</strong><small>Avaliação dos clientes</small></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="section-header fade-up">
+    <div class="section-tag">Nossos Serviços</div>
+    <h2 class="section-title">Tudo que você precisa<br>em climatização</h2>
+    <p class="section-sub">Soluções completas para deixar seu ambiente sempre no conforto ideal, com qualidade e eficiência.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-card-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Instalação</h3>
+      <p>Instalação profissional de aparelhos de ar condicionado com configuração completa e teste de funcionamento.</p>
+      <a href="#" class="service-card-link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.1s">
+      <div class="service-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14" stroke-linecap="round"/></svg></div>
+      <h3>Manutenção Preventiva</h3>
+      <p>Revisões periódicas para garantir o máximo desempenho, vida útil e eficiência energética do seu equipamento.</p>
+      <a href="#" class="service-card-link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.2s">
+      <div class="service-card-icon"><svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Limpeza e Higienização</h3>
+      <p>Limpeza profunda com produtos bactericidas para manter o ar puro e saudável no seu ambiente.</p>
+      <a href="#" class="service-card-link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.05s">
+      <div class="service-card-icon"><svg viewBox="0 0 24 24"><path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Projetos de Arquitetura</h3>
+      <p>Planejamento técnico completo para climatização de obras, incorporações e espaços corporativos.</p>
+      <a href="#" class="service-card-link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.15s">
+      <div class="service-card-icon"><svg viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Vendas sob Demanda</h3>
+      <p>Fornecimento de equipamentos das melhores marcas com assessoria especializada para escolha ideal.</p>
+      <a href="#" class="service-card-link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-card fade-up" style="transition-delay:0.25s">
+      <div class="service-card-icon"><svg viewBox="0 0 24 24"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Atendimento Técnico 24h</h3>
+      <p>Suporte emergencial a qualquer hora do dia ou da noite. Sua tranquilidade é nossa prioridade.</p>
+      <a href="#" class="service-card-link">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="sobre">
+  <div class="why-visual fade-up">
+    <div class="why-metrics">
+      <div class="why-metric"><strong>500+</strong><span>Projetos entregues</span></div>
+      <div class="why-metric"><strong>8</strong><span>Anos de mercado</span></div>
+      <div class="why-metric"><strong>24h</strong><span>Suporte ativo</span></div>
+      <div class="why-metric"><strong>98%</strong><span>Satisfação dos clientes</span></div>
+    </div>
+    <div class="why-visual-wave">
+      <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+        <path d="M140 20C165 20 185 38 185 60C185 84 165 100 135 98C110 96 92 80 100 58C106 41 126 34 140 44C150 51 150 65 138 70C130 73 120 68 124 60" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path d="M30 100C50 93 78 90 120 100C140 106 158 104 168 100" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 130C45 120 80 117 130 128C152 134 168 132 180 128" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="why-content fade-up" style="transition-delay:0.15s">
+    <div class="section-tag">Por que a Novos Ares</div>
+    <h2>Qualidade que você<br>pode confiar</h2>
+    <p>Nossa equipe de técnicos certificados garante serviços com alto padrão de qualidade, utilizando equipamentos de última geração e seguindo as normas técnicas mais rigorosas do setor.</p>
+    <ul class="check-list">
+      <li><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Técnicos certificados e treinados pelas fabricantes</li>
+      <li><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Garantia de 12 meses em todos os serviços</li>
+      <li><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Peças originais e equipamentos das melhores marcas</li>
+      <li><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Orçamento gratuito e transparente, sem surpresas</li>
+      <li><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Atendimento emergencial 24 horas por dia</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="section-header fade-up">
+    <div class="section-tag">Depoimentos</div>
+    <h2 class="section-title">O que nossos clientes dizem</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Serviço impecável! A equipe chegou no horário, trabalhou com muita limpeza e o ar condicionado está funcionando perfeitamente. Recomendo muito!"</blockquote>
+      <div class="testimonial-author"><div class="avatar">CA</div><div><strong>Carlos Andrade</strong><small>Escritório comercial — Brasília/DF</small></div></div>
+    </div>
+    <div class="testimonial-card fade-up" style="transition-delay:0.1s">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Contratei para um projeto de arquitetura do meu galpão inteiro. O planejamento foi detalhado e a execução superou todas as expectativas. Resultado excelente."</blockquote>
+      <div class="testimonial-author"><div class="avatar">ML</div><div><strong>Marina Lima</strong><small>Empresária — Taguatinga/DF</small></div></div>
+    </div>
+    <div class="testimonial-card fade-up" style="transition-delay:0.2s">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Tive uma emergência às 23h e em menos de 1 hora o técnico estava aqui. Resolveram na hora. Atendimento 24h de verdade. Nota 10 para a Novos Ares!"</blockquote>
+      <div class="testimonial-author"><div class="avatar">RS</div><div><strong>Roberto Silva</strong><small>Residência — Asa Norte/DF</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" id="contato">
+  <h2>Pronto para respirar melhor?</h2>
+  <p>Entre em contato agora e receba um orçamento gratuito e sem compromisso. Nossa equipe está pronta para te atender.</p>
+  <div class="cta-btns">
+    <a href="tel:+5561999999999" class="btn-cta-white">Ligar agora</a>
+    <a href="https://wa.me/5561999999999" class="btn-cta-wa">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo">
+      <a href="#" class="logo" style="margin-bottom:0.8rem">
+        <svg width="36" height="28" viewBox="0 0 70 55" fill="none">
+          <path d="M50 8C58 8 64 14 64 22C64 31 56 37 44 36C34 35 27 28 30 20C32 14 40 12 46 16C50 19 50 25 45 27C42 28 38 26 40 22" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M12 38C20 34 32 32 50 37C58 40 65 39 68 37" stroke="#37C0D9" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8 49C18 43 34 41 54 47C62 50 68 49 72 47" stroke="#37C0D9" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Novos Ares</span>
+          <span class="logo-sub">Ar Condicionado e Climatização</span>
+        </div>
+      </a>
+      <p>Conforto térmico com qualidade, eficiência e comprometimento. Atendemos Brasília e região do DF.</p>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Instalação</a></li>
+        <li><a href="#">Manutenção</a></li>
+        <li><a href="#">Limpeza</a></li>
+        <li><a href="#">Projetos</a></li>
+        <li><a href="#">Vendas</a></li>
+        <li><a href="#">Atendimento 24h</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Nossa equipe</a></li>
+        <li><a href="#">Certificações</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul class="footer-contact">
+        <li><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"/></svg>(61) 9 9999-9999</li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>contato@novosares.com.br</li>
+        <li><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>Brasília e Região — DF</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Novos Ares. Todos os direitos reservados.</span>
+    <span>Desenvolvido com qualidade</span>
+  </div>
+</footer>
+
+<script>
+  // ---- Intersection observer for fade-up animations ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ---- AC State ----
+  const MODES = {
+    comfort: { short: 'COMFORT', label: 'Conforto',      defaultTemp: 23, halo: 'oklch(0.9 0.06 215 / 0.22)',  dispColor: 'oklch(0.94 0.07 225)', modeColor: 'oklch(0.82 0.09 195)' },
+    cool:    { short: 'COOL',    label: 'Resfriamento',   defaultTemp: 18, halo: 'oklch(0.85 0.1 240 / 0.22)',  dispColor: 'oklch(0.9 0.1 230)',   modeColor: 'oklch(0.78 0.12 225)' },
+    purify:  { short: 'PURIFY',  label: 'Purificação',    defaultTemp: 21, halo: 'oklch(0.85 0.1 195 / 0.22)',  dispColor: 'oklch(0.88 0.08 180)', modeColor: 'oklch(0.78 0.1 185)'  },
+    turbo:   { short: 'TURBO',   label: 'Turbo',          defaultTemp: 16, halo: 'oklch(0.82 0.14 240 / 0.28)', dispColor: 'oklch(0.88 0.12 240)', modeColor: 'oklch(0.76 0.14 240)' },
+    night:   { short: 'NIGHT',   label: 'Noturno',        defaultTemp: 24, halo: 'oklch(0.72 0.08 240 / 0.18)', dispColor: 'oklch(0.82 0.07 230)', modeColor: 'oklch(0.70 0.07 235)' }
+  };
+  const MODE_ORDER = ['comfort', 'cool', 'purify', 'turbo', 'night'];
+  const FAN_LABELS = ['', '▲', '▲▲', '▲▲▲'];
+
+  let acState = { mode: 'comfort', temp: 23, fan: 2, swing: false, power: true };
+
+  function togglePower() {
+    acState.power = !acState.power;
+    renderAC();
+  }
+  function cycleMode() {
+    if (!acState.power) return;
+    const i = MODE_ORDER.indexOf(acState.mode);
+    acState.mode = MODE_ORDER[(i + 1) % MODE_ORDER.length];
+    acState.temp = MODES[acState.mode].defaultTemp;
+    renderAC();
+  }
+  function adjustTemp(d) {
+    if (!acState.power) return;
+    acState.temp = Math.max(16, Math.min(30, acState.temp + d));
+    renderAC();
+  }
+  function cycleFan() {
+    if (!acState.power) return;
+    acState.fan = (acState.fan % 3) + 1;
+    renderAC();
+  }
+  function toggleSwing() {
+    if (!acState.power) return;
+    acState.swing = !acState.swing;
+    renderAC();
+  }
+
+  function renderAC() {
+    const { mode, temp, fan, swing, power } = acState;
+    const cfg = MODES[mode];
+
+    // Unit display
+    document.getElementById('dispMode').textContent = power ? cfg.short : '----';
+    document.getElementById('dispTemp').textContent = power ? temp + '°' : '--';
+    document.getElementById('dispFan').textContent  = power ? FAN_LABELS[fan] : '';
+    document.getElementById('dispSwing').textContent = (power && swing) ? '≋' : '';
+
+    // Display glow colors
+    const dispTemp = document.getElementById('dispTemp');
+    const dispMode = document.getElementById('dispMode');
+    if (power) {
+      dispTemp.style.color = cfg.dispColor;
+      dispTemp.style.textShadow = `0 0 9px ${cfg.dispColor.replace(')', ' / 0.5)')}`;
+      dispMode.style.color = cfg.modeColor;
+      dispMode.style.textShadow = `0 0 7px ${cfg.modeColor.replace(')', ' / 0.5)')}`;
+    } else {
+      dispTemp.style.color = 'oklch(0.35 0.01 235)';
+      dispTemp.style.textShadow = 'none';
+      dispMode.style.color = 'oklch(0.35 0.01 235)';
+      dispMode.style.textShadow = 'none';
+    }
+
+    // Remote LCD
+    document.getElementById('lcdTemp').textContent = power ? temp + '°C' : '--';
+    document.getElementById('lcdMode').textContent = power ? cfg.short : 'OFF';
+    document.getElementById('lcdFan').textContent  = power ? 'FAN ' + FAN_LABELS[fan] : '';
+    document.getElementById('remoteLcd').classList.toggle('off', !power);
+
+    // Power button
+    document.getElementById('rBtnPower').classList.toggle('on', power);
+
+    // LED
+    document.getElementById('ledPwr').classList.toggle('off', !power);
+
+    // Louver
+    const louver = document.getElementById('acLouver');
+    louver.classList.toggle('closed', !power);
+    louver.classList.toggle('swinging', power && swing);
+
+    // Mode halo
+    const halo = document.getElementById('modeHalo');
+    halo.classList.toggle('on', power);
+    if (power) {
+      halo.style.background = `radial-gradient(ellipse 68% 52% at 50% 40%, ${cfg.halo} 0%, transparent 65%)`;
+    }
+
+    // Swing button
+    document.getElementById('rBtnSwing').classList.toggle('on', swing && power);
+
+    // Airflow visibility
+    document.getElementById('acAirflow').style.opacity = power ? '1' : '0';
+  }
+
+  // ---- Generate airflow particles ----
+  (function initAirflow() {
+    const zone = document.getElementById('acAirflow');
+    for (let i = 0; i < 24; i++) {
+      const line = document.createElement('div');
+      line.className = 'wind-line';
+      const left = 10 + i * 25 + (Math.random() * 8 - 4);
+      const h    = 35 + Math.random() * 60;
+      const w    = 1.5 + Math.random() * 1.5;
+      const dur  = (1.3 + Math.random() * 1.4).toFixed(2);
+      const del  = (-Math.random() * parseFloat(dur)).toFixed(2);
+      line.style.cssText = `left:${left}px;height:${h}px;width:${w.toFixed(1)}px;--dur:${dur}s;--delay:${del}s`;
+      zone.appendChild(line);
+    }
+    for (let i = 0; i < 28; i++) {
+      const pt  = document.createElement('div');
+      pt.className = 'ice-pt';
+      const sz    = (2 + Math.random() * 3).toFixed(1);
+      const left  = 6 + Math.random() * 596;
+      const drift = (Math.random() * 32 - 16).toFixed(1);
+      const dur   = (1.6 + Math.random() * 2.2).toFixed(2);
+      const del   = (-Math.random() * parseFloat(dur)).toFixed(2);
+      pt.style.cssText = `left:${left}px;width:${sz}px;height:${sz}px;--dur:${dur}s;--delay:${del}s;--drift:${drift}px`;
+      zone.appendChild(pt);
+    }
+  })();
+
+  // Initial render
+  renderAC();
+
+  // ---- Mobile nav hamburger ----
+  const navBurger = document.getElementById('navBurger');
+  const navEl = document.querySelector('nav');
+  navBurger.addEventListener('click', () => navEl.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => navEl.classList.remove('open'));
+  });
+</script>
+</body>
+</html>

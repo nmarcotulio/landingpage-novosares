@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novos Ares — Blue Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:      #214099;
+      --blue-mid:  #1c367f;
+      --bg:        #0D1F3C;
+      --bg2:       #132850;
+      --bg3:       #0a1628;
+      --cyan:      #37C0D9;
+      --cyan-glow: rgba(55,192,217,0.18);
+      --gray:      #D0D0CE;
+      --text:      rgba(255,255,255,0.88);
+      --muted:     rgba(208,208,206,0.6);
+      --white:     #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* ---- LOGO ---- */
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.2em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      display: block;
+      font-size: 0.5rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13,31,60,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(55,192,217,0.1);
+      transition: background 0.3s;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .btn-nav {
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      background: transparent;
+      padding: 0.5rem 1.5rem;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-nav:hover { background: var(--cyan); color: var(--bg); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Background wave motif */
+    .hero-bg-wave {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg width='400' height='300' viewBox='0 0 400 300' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M280 40C320 40 350 68 350 100C350 136 320 160 275 158C240 156 220 134 228 108C234 88 260 78 278 88C292 96 292 114 278 120C270 124 258 118 262 108' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M40 170C80 158 130 154 200 168C230 174 258 172 272 166' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M30 210C70 196 124 192 200 208C234 215 262 212 278 206' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 400px 300px;
+    }
+    .hero-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(55,192,217,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 12vw, 11rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+    .hero h1 .cyan { color: var(--cyan); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.8;
+      margin: 0 auto 2.8rem;
+      position: relative;
+    }
+    .hero-ctas { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--bg);
+      padding: 0.9rem 2.5rem;
+      border: none;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: #5dd3e8; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(55,192,217,0.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      padding: 0.9rem 2.5rem;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollAnim { 0%,100%{transform:scaleY(1);opacity:1} 50%{transform:scaleY(0.5);opacity:0.4} }
+
+    /* ---- MARQUEE ---- */
+    .marquee-strip {
+      border-top: 1px solid rgba(55,192,217,0.15);
+      border-bottom: 1px solid rgba(55,192,217,0.15);
+      background: var(--bg2);
+      overflow: hidden;
+      padding: 0.9rem 0;
+    }
+    .marquee-inner {
+      display: flex;
+      gap: 3rem;
+      animation: marqueeScroll 20s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marqueeScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
+
+    /* ---- SERVICES ---- */
+    .services {
+      padding: 6rem 5%;
+      background: var(--bg2);
+    }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: -0.01em;
+      color: var(--white);
+      line-height: 1.0;
+    }
+    .services-count { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; }
+    .services-list { display: flex; flex-direction: column; gap: 0; }
+    .service-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .service-row:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+    .service-row:hover { background: rgba(55,192,217,0.04); padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; border-radius: 8px; border-color: rgba(55,192,217,0.15); }
+    .service-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(55,192,217,0.2);
+      line-height: 1;
+      text-align: center;
+      transition: color 0.25s;
+    }
+    .service-row:hover .service-num { color: var(--cyan); }
+    .service-info h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .service-info p { font-size: 0.88rem; color: var(--muted); }
+    .service-arrow {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(55,192,217,0.2);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .service-row:hover .service-arrow { background: var(--cyan); border-color: var(--cyan); }
+    .service-arrow svg { width: 16px; height: 16px; stroke: var(--cyan); fill: none; transition: stroke 0.2s; }
+    .service-row:hover .service-arrow svg { stroke: var(--bg); }
+
+    /* ---- METRICS ---- */
+    .metrics {
+      padding: 6rem 5%;
+      background: var(--bg3);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .metric-item {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid rgba(55,192,217,0.1);
+    }
+    .metric-item:last-child { border-right: none; }
+    .metric-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .metric-num span { color: var(--cyan); }
+    .metric-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; letter-spacing: 0.06em; }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials {
+      padding: 6rem 5%;
+      background: var(--bg2);
+    }
+    .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+    .testimonials-header .section-title { margin-top: 0.6rem; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--bg);
+      border: 1px solid rgba(55,192,217,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .testimonial-card:hover { border-color: rgba(55,192,217,0.4); transform: translateY(-4px); }
+    .stars { color: var(--cyan); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 1.2rem; }
+    blockquote {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.8rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+    }
+    .testimonial-author strong { display: block; font-size: 0.88rem; color: var(--white); }
+    .testimonial-author small { font-size: 0.75rem; color: var(--muted); }
+
+    /* ---- CTA ---- */
+    .cta-section {
+      padding: 6rem 5%;
+      background: var(--bg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(55,192,217,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-section .section-tag { margin-bottom: 1rem; display: block; }
+    .cta-section h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white);
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .cta-section p { font-size: 1.02rem; color: var(--muted); max-width: 480px; margin: 0 auto 3rem; position: relative; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-wa {
+      background: #25D366;
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-wa:hover { background: #1da851; transform: translateY(-2px); }
+    .btn-wa svg { width: 18px; height: 18px; fill: white; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--bg3);
+      border-top: 1px solid rgba(55,192,217,0.1);
+      padding: 3rem 5% 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; line-height: 1.7; max-width: 320px; }
+    footer h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.2rem;
+    }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    footer ul li a { font-size: 0.88rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ---- ANIMATIONS ---- */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <svg width="36" height="28" viewBox="0 0 70 55" fill="none">
+      <path d="M50 8C58 8 64 14 64 22C64 31 56 37 44 36C34 35 27 28 30 20C32 14 40 12 46 16C50 19 50 25 45 27C42 28 38 26 40 22" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M12 38C20 34 32 32 50 37C58 40 65 39 68 37" stroke="#37C0D9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 49C18 43 34 41 54 47C62 50 68 49 72 47" stroke="#37C0D9" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="logo-name">Novos Ares</span>
+      <span class="logo-sub">Ar Condicionado e Climatização</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#numeros">Números</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5561999999999" class="btn-nav">Orçamento</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-wave"></div>
+  <div class="hero-glow"></div>
+
+  <p class="hero-eyebrow">Ar Condicionado & Climatização — Brasília/DF</p>
+  <h1>
+    <span class="cyan">Novos</span><br>
+    Ares
+  </h1>
+  <p class="hero-sub">Climatização de alta performance para residências, comércio e grandes projetos. Tecnologia, qualidade e suporte 24 horas.</p>
+  <div class="hero-ctas">
+    <a href="https://wa.me/5561999999999" class="btn-primary">Solicitar Orçamento</a>
+    <a href="#servicos" class="btn-outline">Ver Serviços</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <div class="marquee-item"><div class="marquee-dot"></div>Instalação Profissional</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Manutenção Preventiva</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Limpeza e Higienização</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Projetos Arquitetônicos</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Vendas sob Demanda</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Atendimento 24 Horas</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Instalação Profissional</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Manutenção Preventiva</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Limpeza e Higienização</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Projetos Arquitetônicos</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Vendas sob Demanda</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Atendimento 24 Horas</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="services-header fade-in">
+    <div>
+      <div class="section-tag">O Que Fazemos</div>
+      <h2 class="section-title">Nossos<br>Serviços</h2>
+    </div>
+    <span class="services-count">06 serviços disponíveis</span>
+  </div>
+  <div class="services-list">
+    <div class="service-row fade-in">
+      <div class="service-num">01</div>
+      <div class="service-info">
+        <h3>Instalação</h3>
+        <p>Instalação profissional com configuração completa e teste de funcionamento</p>
+      </div>
+      <div class="service-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="service-row fade-in" style="transition-delay:0.05s">
+      <div class="service-num">02</div>
+      <div class="service-info">
+        <h3>Manutenção Preventiva</h3>
+        <p>Revisões periódicas para máximo desempenho e eficiência energética</p>
+      </div>
+      <div class="service-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="service-row fade-in" style="transition-delay:0.1s">
+      <div class="service-num">03</div>
+      <div class="service-info">
+        <h3>Limpeza e Higienização</h3>
+        <p>Limpeza profunda com bactericidas para manter o ar puro e saudável</p>
+      </div>
+      <div class="service-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="service-row fade-in" style="transition-delay:0.15s">
+      <div class="service-num">04</div>
+      <div class="service-info">
+        <h3>Projetos de Arquitetura</h3>
+        <p>Planejamento técnico completo para climatização de obras e espaços corporativos</p>
+      </div>
+      <div class="service-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="service-row fade-in" style="transition-delay:0.2s">
+      <div class="service-num">05</div>
+      <div class="service-info">
+        <h3>Vendas sob Demanda</h3>
+        <p>Equipamentos das melhores marcas com assessoria especializada para escolha ideal</p>
+      </div>
+      <div class="service-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="service-row fade-in" style="transition-delay:0.25s">
+      <div class="service-num">06</div>
+      <div class="service-info">
+        <h3>Atendimento Técnico 24h</h3>
+        <p>Suporte emergencial a qualquer hora. Sua tranquilidade é nossa prioridade absoluta</p>
+      </div>
+      <div class="service-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics" id="numeros">
+  <div class="metrics-grid">
+    <div class="metric-item fade-in">
+      <div class="metric-num">500<span>+</span></div>
+      <div class="metric-label">Instalações realizadas</div>
+    </div>
+    <div class="metric-item fade-in" style="transition-delay:0.1s">
+      <div class="metric-num"><span>8</span></div>
+      <div class="metric-label">Anos de experiência</div>
+    </div>
+    <div class="metric-item fade-in" style="transition-delay:0.2s">
+      <div class="metric-num">24<span>h</span></div>
+      <div class="metric-label">Atendimento técnico</div>
+    </div>
+    <div class="metric-item fade-in" style="transition-delay:0.3s">
+      <div class="metric-num">98<span>%</span></div>
+      <div class="metric-label">Satisfação dos clientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials-header fade-in">
+    <div class="section-tag">Depoimentos</div>
+    <h2 class="section-title">O que dizem<br>nossos clientes</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Equipe extremamente profissional. Chegaram no horário marcado, trabalhou com limpeza total e o ar condicionado funciona perfeitamente. Serviço de excelência."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">CA</div>
+        <div><strong>Carlos Andrade</strong><small>Escritório comercial — Brasília/DF</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in" style="transition-delay:0.1s">
+      <div class="stars">★★★★★</div>
+      <blockquote>"O projeto arquitetônico do meu galpão foi executado com precisão técnica impressionante. Clima perfeito em todos os setores. Recomendo sem hesitar."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">ML</div>
+        <div><strong>Marina Lima</strong><small>Empresária — Taguatinga/DF</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in" style="transition-delay:0.2s">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Emergência às 23h resolvida em menos de 1 hora. Isso é atendimento 24h de verdade. A Novos Ares não decepciona. Minha confiança total nessa equipe."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">RS</div>
+        <div><strong>Roberto Silva</strong><small>Residência — Asa Norte/DF</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <span class="section-tag">Entre em Contato</span>
+  <h2>Vamos trabalhar<br>juntos?</h2>
+  <p>Solicite agora um orçamento gratuito. Nossa equipe responde em até 30 minutos.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5561999999999" class="btn-primary">Solicitar Orçamento</a>
+    <a href="https://wa.me/5561999999999" class="btn-wa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="tel:+5561999999999" class="btn-outline">Ligar agora</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:0.6rem">
+        <svg width="36" height="28" viewBox="0 0 70 55" fill="none">
+          <path d="M50 8C58 8 64 14 64 22C64 31 56 37 44 36C34 35 27 28 30 20C32 14 40 12 46 16C50 19 50 25 45 27C42 28 38 26 40 22" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M12 38C20 34 32 32 50 37C58 40 65 39 68 37" stroke="#37C0D9" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8 49C18 43 34 41 54 47C62 50 68 49 72 47" stroke="#37C0D9" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="logo-name">Novos Ares</span>
+          <span class="logo-sub">Ar Condicionado e Climatização</span>
+        </div>
+      </a>
+      <p>Especialistas em climatização para Brasília e Região. Qualidade, eficiência e comprometimento em cada projeto.</p>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Instalação</a></li>
+        <li><a href="#">Manutenção</a></li>
+        <li><a href="#">Limpeza</a></li>
+        <li><a href="#">Projetos</a></li>
+        <li><a href="#">Vendas</a></li>
+        <li><a href="#">Atendimento 24h</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+5561999999999">(61) 9 9999-9999</a></li>
+        <li><a href="mailto:contato@novosares.com.br">contato@novosares.com.br</a></li>
+        <li><a href="#">Brasília e Região — DF</a></li>
+        <li><a href="#">Seg–Dom: 24 horas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Novos Ares. Todos os direitos reservados.</span>
+    <span>Brasília — DF</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

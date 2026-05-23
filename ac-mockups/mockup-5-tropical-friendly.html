@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup 5 — Tropical Friendly · GelaAr</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal:#00a896;--teal2:#007d6e;--teal-lt:#e6f7f5;--teal-mid:#00c4ae;
+  --coral:#ff5e5b;--coral-lt:#fff0ef;
+  --dark:#1a2a35;--gray:#5f7380;--lgray:#95aab4;--bg:#f7fdfb
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(247,253,251,.94);backdrop-filter:blur(14px);
+  border-bottom:2px solid rgba(0,168,150,.1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 4rem
+}
+.logo{
+  font-family:'Nunito',sans-serif;font-size:1.7rem;font-weight:900;
+  letter-spacing:-.03em;color:var(--dark);display:flex;align-items:center;gap:.1rem
+}
+.logo .gela{color:var(--teal)}
+.logo .ar{color:var(--coral)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.85rem;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.nav-wpp{
+  display:flex;align-items:center;gap:.4rem;
+  background:#25d366;color:#fff;padding:.5rem 1.1rem;border-radius:999px;
+  font-size:.8rem;font-weight:700;text-decoration:none;transition:all .2s
+}
+.nav-wpp:hover{background:#1da851;transform:scale(1.03)}
+.nav-btn{
+  background:var(--teal);color:#fff;padding:.5rem 1.3rem;border-radius:999px;
+  border:none;font-size:.82rem;font-weight:700;cursor:pointer;
+  text-decoration:none;transition:all .2s
+}
+.nav-btn:hover{background:var(--teal2);box-shadow:0 4px 16px rgba(0,168,150,.3)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding:8rem 4rem 4rem;
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#fff 0%,var(--teal-lt) 50%,#e8faf8 100%)
+}
+.blob-tl{
+  position:absolute;top:-120px;left:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,196,174,.18) 0%,transparent 70%);
+  filter:blur(50px)
+}
+.blob-br{
+  position:absolute;bottom:-150px;right:-100px;
+  width:450px;height:450px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,94,91,.1) 0%,transparent 70%);
+  filter:blur(60px)
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  align-items:center;position:relative;z-index:2;max-width:1200px;margin:0 auto
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--teal);color:#fff;
+  padding:.4rem 1rem;border-radius:999px;
+  font-size:.72rem;font-weight:700;margin-bottom:1.8rem;
+  animation:popIn .5s ease both
+}
+.badge-star{animation:spin 3s linear infinite;display:inline-block}
+h1{
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;
+  line-height:1.1;letter-spacing:-.03em;margin-bottom:1.5rem;
+  animation:fadeUp .6s .05s ease both
+}
+h1 .teal{color:var(--teal)}
+h1 .coral{color:var(--coral)}
+.hero-sub{
+  font-size:1rem;font-weight:400;color:var(--gray);line-height:1.75;
+  max-width:460px;margin-bottom:2.5rem;animation:fadeUp .6s .1s ease both
+}
+.hero-btns{
+  display:flex;flex-wrap:wrap;gap:.75rem;
+  animation:fadeUp .6s .15s ease both
+}
+.btn-teal{
+  background:var(--teal);color:#fff;padding:.85rem 1.8rem;border-radius:12px;
+  font-size:.9rem;font-weight:700;border:none;cursor:pointer;
+  text-decoration:none;display:inline-block;transition:all .25s;
+  box-shadow:0 4px 20px rgba(0,168,150,.25)
+}
+.btn-teal:hover{background:var(--teal2);box-shadow:0 8px 28px rgba(0,168,150,.35);transform:translateY(-2px)}
+.btn-coral{
+  background:var(--coral);color:#fff;padding:.85rem 1.8rem;border-radius:12px;
+  font-size:.9rem;font-weight:700;border:none;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s;
+  box-shadow:0 4px 16px rgba(255,94,91,.25)
+}
+.btn-coral:hover{background:#e54e4b;transform:translateY(-2px)}
+
+/* hero right */
+.hero-right{
+  display:flex;flex-direction:column;gap:1.2rem;
+  animation:fadeUp .7s .2s ease both
+}
+.ac-showcase{
+  background:#fff;border-radius:24px;padding:2rem;
+  box-shadow:0 20px 60px rgba(0,168,150,.12),0 4px 16px rgba(0,0,0,.04);
+  position:relative;overflow:hidden;animation:float 4.5s ease-in-out infinite
+}
+.ac-showcase::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,196,174,.15),transparent)
+}
+.acs-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem}
+.acs-brand{font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:800;color:var(--lgray);letter-spacing:.08em;text-transform:uppercase}
+.acs-status{
+  display:flex;align-items:center;gap:.35rem;
+  background:#e6faf5;color:#059669;
+  padding:.2rem .65rem;border-radius:999px;font-size:.68rem;font-weight:700
+}
+.status-dot{width:5px;height:5px;background:#059669;border-radius:50%;animation:pulse 1.5s infinite}
+.acs-temp{
+  font-family:'Nunito',sans-serif;font-size:5rem;font-weight:900;
+  color:var(--dark);letter-spacing:-.05em;line-height:1;
+  display:flex;align-items:flex-start;gap:.2rem
+}
+.acs-temp-deg{font-size:2rem;color:var(--teal);margin-top:.5rem}
+.acs-mode{font-size:.82rem;color:var(--lgray);font-weight:500;margin-top:.3rem}
+.acs-controls{display:flex;gap:.6rem;margin-top:1.5rem}
+.acs-btn{
+  flex:1;padding:.6rem;border-radius:10px;border:none;font-size:.75rem;font-weight:700;cursor:pointer;
+  transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif
+}
+.acs-btn.active{background:var(--teal);color:#fff}
+.acs-btn.inactive{background:var(--teal-lt);color:var(--teal)}
+
+.cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.mini-stat{
+  background:#fff;border-radius:16px;padding:1.2rem;text-align:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.05);transition:all .3s
+}
+.mini-stat:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,168,150,.12)}
+.ms-ico{font-size:1.6rem;margin-bottom:.4rem}
+.ms-val{font-family:'Nunito',sans-serif;font-size:1.2rem;font-weight:900;color:var(--dark)}
+.ms-label{font-size:.7rem;font-weight:500;color:var(--lgray);margin-top:.1rem}
+
+/* ── CHIPS ── */
+.chips{
+  background:#fff;border-top:2px solid var(--teal-lt);border-bottom:2px solid var(--teal-lt);
+  padding:1.2rem 4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap
+}
+.chip{
+  display:flex;align-items:center;gap:.45rem;
+  background:var(--teal-lt);color:var(--teal2);
+  padding:.35rem .85rem;border-radius:999px;font-size:.78rem;font-weight:700
+}
+.chip-ico{font-size:.85rem}
+
+/* ── SERVICES ── */
+.services{padding:5rem 4rem;background:#fff}
+.sec-header{text-align:center;margin-bottom:3rem}
+.sec-chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--teal-lt);color:var(--teal);
+  padding:.35rem .9rem;border-radius:999px;
+  font-size:.72rem;font-weight:700;margin-bottom:1rem
+}
+h2{font-family:'Nunito',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.03em}
+.sec-sub{font-size:.92rem;color:var(--gray);line-height:1.7;margin-top:.6rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{
+  border-radius:20px;padding:2.5rem;position:relative;
+  border:2px solid transparent;background:var(--bg);
+  transition:all .3s;cursor:default;overflow:hidden
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(135deg,var(--teal-lt),transparent);
+  opacity:0;transition:opacity .3s
+}
+.svc-card:hover{border-color:var(--teal-mid);box-shadow:0 16px 48px rgba(0,168,150,.1);transform:translateY(-4px)}
+.svc-card:hover::before{opacity:1}
+.svc-ico{
+  width:60px;height:60px;border-radius:16px;
+  background:var(--teal-lt);
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;
+  margin-bottom:1.5rem;position:relative;z-index:1;transition:all .3s
+}
+.svc-card:hover .svc-ico{background:var(--teal);box-shadow:0 8px 24px rgba(0,168,150,.3)}
+.svc-title{
+  font-family:'Nunito',sans-serif;font-size:1.2rem;font-weight:800;
+  color:var(--dark);margin-bottom:.6rem;position:relative;z-index:1
+}
+.svc-desc{font-size:.87rem;color:var(--gray);line-height:1.75;position:relative;z-index:1}
+.svc-tag{
+  display:inline-block;margin-top:1rem;
+  background:var(--teal-lt);color:var(--teal2);
+  padding:.25rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700;
+  position:relative;z-index:1
+}
+
+/* ── COMO FUNCIONA ── */
+.howto{padding:5rem 4rem;background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;position:relative}
+.steps::before{
+  content:'';position:absolute;top:28px;left:calc(12.5% + 14px);right:calc(12.5% + 14px);
+  height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0,var(--teal) 8px,transparent 8px,transparent 16px)
+}
+.step{text-align:center;position:relative}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--teal);color:#fff;
+  font-family:'Nunito',sans-serif;font-size:1.2rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;position:relative;z-index:1;
+  box-shadow:0 4px 16px rgba(0,168,150,.3)
+}
+.step-title{font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;color:var(--dark);margin-bottom:.4rem}
+.step-desc{font-size:.8rem;color:var(--gray);line-height:1.6}
+
+/* ── DIFERENCIAIS ── */
+.diff{
+  padding:5rem 4rem;
+  background:linear-gradient(150deg,var(--dark) 0%,#0e2030 100%);
+  color:#fff;position:relative;overflow:hidden
+}
+.diff::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,196,174,.1),transparent);
+  filter:blur(40px)
+}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.diff-chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(0,196,174,.15);color:var(--teal-mid);
+  padding:.35rem .9rem;border-radius:999px;font-size:.72rem;font-weight:700;margin-bottom:1rem
+}
+.diff h2{font-family:'Nunito',sans-serif;font-size:2.5rem;font-weight:900;letter-spacing:-.03em;margin-bottom:1rem}
+.diff-text{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:2rem}
+.feat-list{display:flex;flex-direction:column;gap:.9rem}
+.feat{
+  display:flex;align-items:center;gap:.9rem;
+  background:rgba(255,255,255,.04);border-radius:12px;padding:1rem 1.2rem;
+  border:1px solid rgba(255,255,255,.06);transition:all .3s
+}
+.feat:hover{background:rgba(0,196,174,.08);border-color:rgba(0,196,174,.2);transform:translateX(4px)}
+.feat-ico{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(0,196,174,.15);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1rem
+}
+.feat-txt{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.9)}
+.metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.m-card{
+  background:rgba(255,255,255,.04);border-radius:16px;padding:2rem;text-align:center;
+  border:1px solid rgba(255,255,255,.06);transition:all .3s
+}
+.m-card:hover{background:rgba(0,196,174,.08);border-color:rgba(0,196,174,.2);transform:translateY(-3px)}
+.m-num{font-family:'Nunito',sans-serif;font-size:2.8rem;font-weight:900;color:var(--teal-mid);line-height:1}
+.m-label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.4);margin-top:.4rem;letter-spacing:.04em}
+
+/* ── TESTIMONIALS ── */
+.testi{padding:5rem 4rem;background:#fff}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.tcard{
+  background:var(--bg);border-radius:20px;padding:2rem;
+  border:2px solid transparent;transition:all .3s
+}
+.tcard:hover{border-color:var(--teal-mid);box-shadow:0 12px 36px rgba(0,168,150,.1);transform:translateY(-3px)}
+.stars{color:#fbbf24;font-size:.85rem;letter-spacing:.1em;margin-bottom:.8rem}
+.ttext{font-size:.88rem;color:var(--gray);line-height:1.75;margin-bottom:1.4rem}
+.tauthor{display:flex;align-items:center;gap:.75rem}
+.tavatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:900;color:#fff
+}
+.tname{font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;color:var(--dark)}
+.trole{font-size:.72rem;color:var(--lgray)}
+
+/* ── CTA ── */
+.cta{
+  padding:5rem 4rem;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 100%);
+  position:relative;overflow:hidden
+}
+.cta::before{
+  content:'';position:absolute;top:-60%;right:-10%;
+  width:600px;height:600px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.cta::after{
+  content:'';position:absolute;bottom:-40%;left:-5%;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(255,255,255,.04);
+}
+.cta-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;max-width:1000px;margin:0 auto
+}
+h2.cta-title{
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:900;
+  letter-spacing:-.03em;color:#fff;line-height:1.1;margin-bottom:1rem
+}
+.cta-sub{font-size:.95rem;color:rgba(255,255,255,.8);line-height:1.7}
+.cta-right{display:flex;flex-direction:column;gap:.85rem;min-width:260px}
+.btn-white{
+  background:#fff;color:var(--teal2);padding:1rem 2rem;border-radius:12px;
+  font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:800;
+  border:none;cursor:pointer;text-decoration:none;display:block;text-align:center;
+  transition:all .25s;box-shadow:0 4px 20px rgba(0,0,0,.15)
+}
+.btn-white:hover{box-shadow:0 8px 32px rgba(0,0,0,.2);transform:translateY(-2px)}
+.btn-wpp{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  background:rgba(255,255,255,.15);color:#fff;padding:1rem 2rem;border-radius:12px;
+  font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:800;
+  text-decoration:none;transition:all .25s;border:2px solid rgba(255,255,255,.25)
+}
+.btn-wpp:hover{background:rgba(255,255,255,.22)}
+.cta-note{font-size:.72rem;color:rgba(255,255,255,.6);text-align:center}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);padding:2.5rem 4rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.f-logo{
+  font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:900;
+  letter-spacing:-.02em
+}
+.f-logo .gela{color:var(--teal-mid)}
+.f-logo .ar{color:var(--coral)}
+.f-copy{font-size:.72rem;color:rgba(255,255,255,.3)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="gela">Gela</span><span class="ar">Ar</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Como funciona</a></li>
+    <li><a href="#">Avaliações</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/5561999999999" class="nav-wpp">💬 WhatsApp</a>
+    <a href="#" class="nav-btn">Orçamento Grátis</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="blob-tl"></div>
+  <div class="blob-br"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="badge-star">✦</span>Especialistas em ar-condicionado</div>
+      <h1>
+        Seu <span class="teal">ar-condicionado</span><br>
+        na mão de quem<br>
+        <span class="coral">entende!</span>
+      </h1>
+      <p class="hero-sub">Instalação, manutenção e higienização com técnicos certificados, atendimento rápido e preço justo. Residencial e comercial em toda a região.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-teal">Quero um Orçamento Grátis</a>
+        <a href="https://wa.me/5561999999999" class="btn-coral">💬 Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="ac-showcase">
+        <div class="acs-top">
+          <div class="acs-brand">GelaAr Pro</div>
+          <div class="acs-status"><span class="status-dot"></span>Ligado</div>
+        </div>
+        <div class="acs-temp">22<span class="acs-temp-deg">°C</span></div>
+        <div class="acs-mode">Resfriamento · Ventilação automática</div>
+        <div class="acs-controls">
+          <button class="acs-btn active">❄️ Frio</button>
+          <button class="acs-btn inactive">🌡️ Quente</button>
+          <button class="acs-btn inactive">💨 Ventilação</button>
+        </div>
+      </div>
+      <div class="cards-row">
+        <div class="mini-stat"><div class="ms-ico">⭐</div><div class="ms-val">4,9</div><div class="ms-label">Avaliação</div></div>
+        <div class="mini-stat"><div class="ms-ico">🏠</div><div class="ms-val">4.8K</div><div class="ms-label">Clientes</div></div>
+        <div class="mini-stat"><div class="ms-ico">⚡</div><div class="ms-val">24H</div><div class="ms-label">Atendimento</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chips">
+  <div class="chip"><span class="chip-ico">✅</span>Técnicos certificados</div>
+  <div class="chip"><span class="chip-ico">⚡</span>Atendimento 24h</div>
+  <div class="chip"><span class="chip-ico">🛡️</span>Garantia de 6 meses</div>
+  <div class="chip"><span class="chip-ico">💳</span>Pix, cartão e boleto</div>
+  <div class="chip"><span class="chip-ico">📍</span>DF e entorno</div>
+  <div class="chip"><span class="chip-ico">🏆</span>15+ anos de mercado</div>
+  <div class="chip"><span class="chip-ico">💰</span>Orçamento grátis</div>
+</div>
+
+<section class="services">
+  <div class="sec-header">
+    <div class="sec-chip">🌡️ O que fazemos</div>
+    <h2>Serviços para seu<br>ar-condicionado</h2>
+    <p class="sec-sub">Do primeiro até o último detalhe, cuidamos do seu equipamento com atenção e capricho.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-ico">❄️</div>
+      <div class="svc-title">Instalação</div>
+      <p class="svc-desc">Instalação de split, multi-split e sistemas centrais. Residencial e empresas, com acabamento perfeito e garantia total do serviço.</p>
+      <span class="svc-tag">A partir de R$250</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-ico">🔧</div>
+      <div class="svc-title">Manutenção</div>
+      <p class="svc-desc">Planos mensais e bimestrais de manutenção preventiva para o seu equipamento durar mais e gastar menos energia. Relatório incluso.</p>
+      <span class="svc-tag">Planos a partir de R$80/mês</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-ico">✨</div>
+      <div class="svc-title">Higienização</div>
+      <p class="svc-desc">Limpeza profunda com produtos bactericidas certificados. Elimina fungos, bactérias e ácaros. Certificado de higienização emitido.</p>
+      <span class="svc-tag">A partir de R$150</span>
+    </div>
+  </div>
+</section>
+
+<section class="howto">
+  <div class="sec-header">
+    <div class="sec-chip">🚀 Como funciona</div>
+    <h2>Simples e rápido,<br>do jeito que deve ser</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Você solicita</div>
+      <p class="step-desc">Preencha o formulário ou chame no WhatsApp. É de graça e sem compromisso.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Recebe o orçamento</div>
+      <p class="step-desc">Em até 2 horas enviamos proposta com preço detalhado e transparente.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Agendamos</div>
+      <p class="step-desc">Escolha o melhor dia e horário. Técnico confirmado por WhatsApp.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Problema resolvido</div>
+      <p class="step-desc">Serviço feito com qualidade e garantia. Simples assim!</p>
+    </div>
+  </div>
+</section>
+
+<section class="diff">
+  <div class="diff-grid">
+    <div>
+      <div class="diff-chip">✦ Por que a GelaAr?</div>
+      <h2>A empresa que você pode confiar!</h2>
+      <p class="diff-text">Com 15 anos de experiência, somos referência em climatização na região. Nossa equipe certificada atende com carinho, rapidez e qualidade.</p>
+      <div class="feat-list">
+        <div class="feat"><div class="feat-ico">🎓</div><div class="feat-txt">Técnicos certificados pelas principais marcas</div></div>
+        <div class="feat"><div class="feat-ico">⚡</div><div class="feat-txt">Atendimento emergencial 24 horas por dia</div></div>
+        <div class="feat"><div class="feat-ico">🛡️</div><div class="feat-txt">Garantia real de 6 meses em todos os serviços</div></div>
+        <div class="feat"><div class="feat-ico">💰</div><div class="feat-txt">Orçamento grátis, sem surpresas no preço final</div></div>
+        <div class="feat"><div class="feat-ico">💳</div><div class="feat-txt">Pix, cartão de crédito e boleto bancário</div></div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="m-card"><div class="m-num">15+</div><div class="m-label">Anos no mercado</div></div>
+      <div class="m-card"><div class="m-num">4.8K</div><div class="m-label">Clientes atendidos</div></div>
+      <div class="m-card"><div class="m-num">4.9</div><div class="m-label">Avaliação média</div></div>
+      <div class="m-card"><div class="m-num">24H</div><div class="m-label">Atendimento</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="sec-header">
+    <div class="sec-chip">💬 Depoimentos</div>
+    <h2>Nossos clientes<br>adoram a gente!</h2>
+    <p class="sec-sub">Mais de 4.800 famílias e empresas satisfeitas na região.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="ttext">"Serviço impecável! Os técnicos chegaram no horário, foram super simpáticos e profissionais. Meu ar-condicionado parece novo! Super indico pra todo mundo."</p>
+      <div class="tauthor"><div class="tavatar">MS</div><div><div class="tname">Maria Santos</div><div class="trole">Brasília, DF</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="ttext">"Melhor empresa de ar-condicionado que já contratei. Fazem manutenção no meu escritório há 2 anos e nunca tive problema. Preço justo e serviço ótimo!"</p>
+      <div class="tauthor"><div class="tavatar">JL</div><div><div class="tname">João Lima</div><div class="trole">Gerente, Taguatinga</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="ttext">"Cuidam da manutenção do nosso condomínio inteiro. Sempre pontuais, atenciosos e com preço honesto. Já indiquei pra vários condôminos!"</p>
+      <div class="tauthor"><div class="tavatar">AR</div><div><div class="tname">Ana Rodrigues</div><div class="trole">Síndica, Águas Claras</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-title">Bora deixar seu<br>ambiente fresquinho? 🧊</h2>
+      <p class="cta-sub">Orçamento grátis, resposta rápida e serviço com garantia. Estamos prontos para ajudar você hoje mesmo!</p>
+    </div>
+    <div class="cta-right">
+      <a href="#" class="btn-white">Solicitar Orçamento Grátis</a>
+      <a href="https://wa.me/5561999999999" class="btn-wpp">💬 (61) 9 9999-9999</a>
+      <span class="cta-note">Respondemos em até 2 horas úteis</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo"><span class="gela">Gela</span><span class="ar">Ar</span></div>
+  <div class="f-copy">© 2024 GelaAr Climatização · Todos os direitos reservados</div>
+</footer>
+
+</body>
+</html>
