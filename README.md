@@ -1,12 +1,25 @@
-# Landing Page — Novos Ares
+<h1 align="center">Novos Ares — Landing Page</h1>
 
-Projeto de desenvolvimento de landing page para a **Novos Ares**, empresa de ar condicionado e climatização sediada em Brasília/DF.
+<p align="center">
+  Landing page profissional para a <strong>Novos Ares Ar Condicionado e Climatização</strong>, empresa sediada em Brasília/DF.
+</p>
+
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black">
+  <img alt="Status" src="https://img.shields.io/badge/status-em%20desenvolvimento-orange">
+</p>
+
+---
 
 ## Sobre o Projeto
 
-O objetivo é criar uma landing page profissional que reflita a identidade visual da marca e converta visitantes em clientes. O projeto é organizado em fases de mockup, onde múltiplos conceitos visuais são explorados antes da implementação final.
+Landing page desenvolvida para converter visitantes em clientes da Novos Ares, empresa especializada em ar condicionado e climatização em Brasília/DF. O projeto é organizado em fases de mockup — múltiplos conceitos visuais explorados antes da implementação final.
 
-## Identidade Visual da Marca
+---
+
+## Identidade Visual
 
 | Elemento | Detalhe |
 |---|---|
@@ -17,7 +30,9 @@ O objetivo é criar uma landing page profissional que reflita a identidade visua
 | **Cor neutra** | `#D0D0CE` — cinza suave |
 | **Fontes** | Barlow Condensed (headlines) · Inter (corpo) |
 
-## Serviços Representados
+---
+
+## Serviços
 
 1. Instalação
 2. Manutenção Preventiva
@@ -31,25 +46,13 @@ O objetivo é criar uma landing page profissional que reflita a identidade visua
 ## Estrutura do Projeto
 
 ```
-projeto-novosares/
-├── ac-mockups/               # Mockups HTML estáticos
-│   ├── index.html            # Índice de navegação entre mockups
-│   │
-│   ├── mockup-j-institucional.html   ← Direção principal escolhida
+landingpage-novosares/
+├── ac-mockups/
+│   ├── index.html                      # Índice de navegação entre mockups
+│   ├── mockup-j-institucional.html     ← Direção principal escolhida
 │   ├── mockup-k-blue-night.html
-│   ├── mockup-l-brisa.html
-│   │
-│   └── (mockups anteriores — iterações descartadas)
-│
-├── identidade visual/        # Assets da marca
-│   ├── ID VISUAL NOVOS ARES (editavel).pdf
-│   └── IMG_7764.jpg.jpeg
-│
-├── exemplos de sites/        # Referências visuais
-│   ├── exemplo knot.png
-│   ├── links de exemplos ficticios.txt
-│   └── links de exemplos reais.txt
-│
+│   └── mockup-l-brisa.html
+├── identidade visual/                  # Assets da marca
 └── README.md
 ```
 
@@ -57,48 +60,49 @@ projeto-novosares/
 
 ## Mockups
 
-### Direção Principal — Mockup J: Azul Institucional
-**Arquivo:** `ac-mockups/mockup-j-institucional.html`
+### Mockup J — Azul Institucional *(direção selecionada)*
+Dark mode permanente com paleta azul marinho. Foco no mercado corporativo e comercial.
 
-O mockup escolhido como direção de desenvolvimento. Dark mode permanente, voltado para o mercado corporativo e comercial.
+**Destaques técnicos:**
+- Ar condicionado renderizado em **CSS puro** com animação de fluxo de ar
+- Controle remoto interativo (liga/desliga, modos, temperatura, fan speed)
+- Display digital com 5 modos: COMFORT · COOL · PURIFY · TURBO · NIGHT
+- Responsivo com 4 breakpoints (1200px / 900px / 768px / 480px)
+- Animações de entrada com **Intersection Observer API**
 
-**Características:**
-- Dark mode fixo com paleta azul marinho profundo (`#0b1828`)
-- Ar condicionado renderizado em CSS puro com animação de fluxo de ar frio
-- Controle remoto interativo: liga/desliga, modos, temperatura, velocidade do fan, swing
-- Display digital com 5 modos de operação (COMFORT, COOL, PURIFY, TURBO, NIGHT)
-- Responsivo: 4 breakpoints (1200px / 900px / 768px / 480px)
-- Seções: Nav · Hero · Trust Bar · Serviços · Por que Novos Ares · Depoimentos · CTA · Footer
+### Mockup K — Blue Night
+Conceito dark mode premium, editorial. Headlines grandes, foco em projetos de alto padrão.
 
-### Mockup K: Blue Night
-**Arquivo:** `ac-mockups/mockup-k-blue-night.html`
-
-Conceito dark mode premium, editorial. Headlines enormes, foco em projetos de alto padrão.
-
-### Mockup L: Brisa
-**Arquivo:** `ac-mockups/mockup-l-brisa.html`
-
-Conceito light mode amigável. Tons de azul-céu suaves, foco no público residencial.
+### Mockup L — Brisa
+Conceito light mode, tons de azul-céu. Foco no público residencial.
 
 ---
 
 ## Tecnologias
 
-- **HTML5 + CSS3 + JavaScript** — sem frameworks ou dependências
-- **CSS Grid e Flexbox** para layout responsivo
-- **`oklch()`** para gradientes perceptuais no AC renderizado em CSS
-- **`clamp()`** para tipografia fluida
-- **Intersection Observer API** para animações de entrada (fade-up)
-- **Google Fonts:** Barlow Condensed · Inter · JetBrains Mono
+- **HTML5 + CSS3 + JavaScript** — sem frameworks ou dependências externas
+- **CSS Grid e Flexbox** — layout responsivo
+- **`oklch()`** — gradientes perceptuais no AC renderizado em CSS
+- **`clamp()`** — tipografia fluida
+- **Intersection Observer API** — animações de entrada
+- **Google Fonts** — Barlow Condensed · Inter · JetBrains Mono
+
+---
 
 ## Como Visualizar
 
-Abra qualquer arquivo `.html` diretamente no navegador. Não há servidor necessário — todos os assets são inline ou via CDN.
+```bash
+git clone https://github.com/nmarcotulio/landingpage-novosares
+```
 
-Para navegar entre os mockups, abra `ac-mockups/index.html`.
+Abra `ac-mockups/index.html` no navegador para navegar entre os mockups. Não requer servidor ou dependências.
 
 ---
 
 ## Status
 
-> **Em desenvolvimento** — Mockup J (Azul Institucional) selecionado como direção principal. Próximas etapas: refinamento visual, integração com formulário de contato e número real do WhatsApp.
+> **Em desenvolvimento** — Mockup J selecionado como direção principal. Próximas etapas: refinamento visual, integração com formulário de contato e WhatsApp.
+
+---
+
+Projeto desenvolvido por **Marco Túlio Nogueira** para cliente real em Brasília/DF.
